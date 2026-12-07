@@ -191,9 +191,23 @@
 
         async function loadData() {
             const tSnap = await getDocs(collection(db, "topups")); topupProducts = tSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-            const aSnap = await getDocs(collection(db, "accounts")); accounts = aSnap.docs.map(d => ({ id: d.id, ...d.data() }));
             const rSnap = await getDocs(collection(db, "reviews")); reviews = rSnap.docs.map(d => ({ id: d.id, ...d.data() }));
             const oSnap = await getDocs(collection(db, "orders")); orders = oSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+            
+            const aSnap = await getDocs(collection(db, "accounts")); 
+            let tempAccounts = aSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+            
+            const pSnap = await getDocs(collection(db, "private_phones"));
+            let privatePhones = {};
+            pSnap.docs.forEach(d => { privatePhones[d.id] = d.data().phone; });
+
+            accounts = tempAccounts.map(acc => {
+                if (acc.sellType === 'mediated' && privatePhones[acc.id]) {
+                    acc.phone = privatePhones[acc.id]; 
+                }
+                return acc;
+            });
+
             renderLists();
         }
 
