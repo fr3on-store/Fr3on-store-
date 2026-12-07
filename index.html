@@ -7,7 +7,6 @@
     
     <title>Fr3on Store | Premium Gaming Market</title>
     
-    <!-- صورة الموقع (اللوجو) -->
     <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/fr3on-store/Fr3on-store-/49c1715027e744c55b4d6b1b6475d46aee145682/file_000000004d7881f4850b4400d8244523.png">
     <meta property="og:image" content="https://raw.githubusercontent.com/fr3on-store/Fr3on-store-/49c1715027e744c55b4d6b1b6475d46aee145682/file_000000004d7881f4850b4400d8244523.png">
     <meta property="og:title" content="Fr3on Store | متجر الألعاب">
@@ -124,27 +123,16 @@
         .star-rating label { cursor: pointer; color: #444; }
         .star-rating input:checked ~ label, .star-rating label:hover, .star-rating label:hover ~ label { color: var(--star-gold); }
 
-        /* قسم الدفع (الواتساب) */
         .info-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 15px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
         .info-card h3 { color: var(--primary); margin-bottom: 15px; font-size: 18px; display: flex; align-items: center; gap: 10px; }
         .info-card p, .info-card li { font-size: 14px; color: #ccc; line-height: 1.8; margin-bottom: 10px; }
         .info-card ul { padding-right: 20px; }
         
-        .wa-payment-box {
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            background: linear-gradient(145deg, #0d1f12, #050a06); border: 2px solid var(--wa-green);
-            border-radius: 15px; padding: 30px 20px; text-align: center; margin-bottom: 20px;
-            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.2);
-        }
+        .wa-payment-box { display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(145deg, #0d1f12, #050a06); border: 2px solid var(--wa-green); border-radius: 15px; padding: 30px 20px; text-align: center; margin-bottom: 20px; box-shadow: 0 10px 30px rgba(37, 211, 102, 0.2); }
         .wa-payment-box i { font-size: 60px; color: var(--wa-green); margin-bottom: 15px; text-shadow: 0 0 20px rgba(37, 211, 102, 0.5); }
         .wa-payment-box h3 { color: #fff; font-size: 22px; margin-bottom: 10px; }
         .wa-payment-box p { color: #aaa; font-size: 14px; margin-bottom: 20px; }
-        .wa-payment-btn {
-            display: flex; align-items: center; justify-content: center; gap: 10px;
-            background: var(--wa-green); color: #fff; text-decoration: none;
-            padding: 15px 30px; border-radius: 30px; font-weight: bold; font-size: 18px;
-            width: 100%; max-width: 300px; transition: 0.3s;
-        }
+        .wa-payment-btn { display: flex; align-items: center; justify-content: center; gap: 10px; background: var(--wa-green); color: #fff; text-decoration: none; padding: 15px 30px; border-radius: 30px; font-weight: bold; font-size: 18px; width: 100%; max-width: 300px; transition: 0.3s; }
         .wa-payment-btn:hover { background: #1ebe5d; transform: scale(1.05); box-shadow: 0 0 20px rgba(37, 211, 102, 0.6); }
 
         .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: #0a0a0c; display: flex; justify-content: space-around; padding: 10px 0; border-top: 1px solid var(--border); z-index: 100; }
@@ -339,7 +327,7 @@
         <div id="reviews-list"></div>
     </div>
 
-    <!-- قسم الشروط والدفع (واتساب) -->
+    <!-- قسم الشروط والدفع -->
     <div id="terms" class="section">
         <h2 style="margin-bottom: 15px;">الشروط والدفع</h2>
         
@@ -374,7 +362,7 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getFirestore, collection, getDocs, addDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getFirestore, collection, getDocs, addDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
         const firebaseConfig = { apiKey: "AIzaSyAOGC71I0wf9ICP8hWVFeKUE6hLJQcey-A", authDomain: "fr3on-store-663a5.firebaseapp.com", projectId: "fr3on-store-663a5", storageBucket: "fr3on-store-663a5.firebasestorage.app", messagingSenderId: "453052998125", appId: "1:453052998125:web:f48e8f06fea33a88a487e4" };
 
@@ -511,6 +499,7 @@
             document.getElementById('home-latest-accounts').innerHTML = latestHtml || '<p style="font-size:12px; color:#555;">لا توجد حسابات حديثة.</p>';
         }
 
+        // الدالة المعدلة لحفظ الرقم السري في مكان منفصل
         window.submitAccount = async function(e) {
             e.preventDefault(); 
             const game = document.getElementById('acc-game').value; 
@@ -521,10 +510,18 @@
             if(!img || img.includes('undefined')) { alert("لازم ترفع صورة!"); return; }
             let priceMatch = desc.match(/\d+/); let price = priceMatch ? priceMatch[0] : "غير محدد";
             
-            await addDoc(collection(db, "accounts"), { 
-                game: game, desc: desc, phone: phone, sellType: sellType, price: price, img: img,
+            let publicPhone = (sellType === 'direct') ? phone : "hidden";
+
+            const docRef = await addDoc(collection(db, "accounts"), { 
+                game: game, desc: desc, price: price, img: img, sellType: sellType,
+                phone: publicPhone, 
                 status: "قيد المراجعة"
             });
+
+            // تخزين الرقم السري في مجموعة محمية (مش أي حد يقدر يقرأها)
+            if (sellType === 'mediated') {
+                await setDoc(doc(db, "private_phones", docRef.id), { phone: phone });
+            }
             
             document.getElementById('add-account-form').reset(); 
             document.getElementById('img-preview').style.display = 'none'; 
