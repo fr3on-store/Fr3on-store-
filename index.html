@@ -14,41 +14,27 @@
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
         body { background: var(--bg); color: var(--text); padding-bottom: 80px; overflow-x: hidden; }
         
-        /* الهيدر */
         header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background: #0a0a0c; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border); }
         .logo { font-size: 24px; font-weight: 900; color: var(--text); text-shadow: 0 0 10px rgba(255,0,60,0.3); }
         .logo span { color: var(--primary); }
 
-        /* الأقسام */
         .section { display: none; padding: 20px; animation: fadeIn 0.4s ease; }
         .section.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* البانر الرئيسي (الصورة الكبيرة) */
-        .hero-banner { 
-            position: relative; border-radius: 15px; overflow: hidden; margin-bottom: 25px; height: 180px; 
-            background: url('https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=1000&q=80') center/cover; 
-            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px;
-            box-shadow: 0 10px 30px rgba(255, 0, 60, 0.2);
-        }
+        .hero-banner { position: relative; border-radius: 15px; overflow: hidden; margin-bottom: 25px; height: 180px; background: url('https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=1000&q=80') center/cover; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px; box-shadow: 0 10px 30px rgba(255, 0, 60, 0.2); }
         .hero-banner::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,8,10,0.9), rgba(8,8,10,0.3)); z-index: 1; }
         .hero-banner h1 { position: relative; z-index: 2; font-size: 26px; font-weight: 900; margin-bottom: 5px; text-shadow: 0 2px 10px #000; }
         .hero-banner h1 span { color: var(--primary); }
         .hero-banner p { position: relative; z-index: 2; color: #ddd; font-size: 13px; font-weight: bold; }
 
-        /* شريط المميزات */
         .features-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 30px; text-align: center; }
         .feature-item { background: var(--card-bg); padding: 10px 5px; border-radius: 10px; border: 1px solid var(--border); }
         .feature-item i { color: var(--primary); font-size: 20px; margin-bottom: 5px; }
         .feature-item span { font-size: 10px; display: block; color: var(--text-muted); font-weight: bold; }
 
-        /* الأقسام الرئيسية (بصور خلفية) */
         .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 30px; }
-        .cat-card { 
-            position: relative; border-radius: 15px; overflow: hidden; height: 110px; 
-            display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: pointer; transition: 0.3s; 
-            background-size: cover; background-position: center; border: 1px solid var(--border);
-        }
+        .cat-card { position: relative; border-radius: 15px; overflow: hidden; height: 110px; display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: pointer; transition: 0.3s; background-size: cover; background-position: center; border: 1px solid var(--border); }
         .cat-card::before { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0.6); z-index: 1; transition: 0.3s; }
         .cat-card:hover::before { background: rgba(255,0,60,0.4); }
         .cat-card:hover { transform: translateY(-3px); border-color: var(--primary); box-shadow: 0 5px 15px rgba(255,0,60,0.3); }
@@ -56,7 +42,6 @@
         .cat-card h3 { position: relative; z-index: 2; font-size: 16px; font-weight: 900; text-shadow: 0 2px 5px #000; }
         .cat-card p { position: relative; z-index: 2; color: var(--primary); font-size: 11px; font-weight: bold; margin-top: 2px; }
 
-        /* شبكة المنتجات */
         .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 30px; }
         .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 15px; overflow: hidden; display: flex; flex-direction: column; position: relative; transition: 0.3s; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
         .card:hover { border-color: var(--primary); transform: translateY(-3px); box-shadow: 0 8px 25px rgba(255, 0, 60, 0.2); }
@@ -75,19 +60,16 @@
         .btn-direct { background: #333; color: white; border: 1px solid #555; }
         .btn-primary { background: linear-gradient(45deg, var(--primary), var(--secondary)); color: white; }
 
-        /* التابات */
         .tabs { display: flex; gap: 10px; margin-bottom: 20px; overflow-x: auto; padding-bottom: 5px; }
         .tabs::-webkit-scrollbar { display: none; }
         .tab-btn { background: var(--card-bg); border: 1px solid var(--border); color: var(--text); padding: 8px 18px; border-radius: 20px; font-weight: 700; cursor: pointer; white-space: nowrap; font-size: 13px; }
         .tab-btn.active { background: var(--primary); border-color: var(--primary); color: white; }
 
-        /* صورة الغلاف للعبة */
         .game-cover { grid-column: span 2; height: 130px; border-radius: 15px; background-size: cover; background-position: center; position: relative; display: flex; align-items: flex-end; padding: 15px; margin-bottom: 5px; border: 1px solid var(--border); overflow: hidden; }
         .game-cover::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.9), transparent); z-index: 1; }
         .game-cover h2 { position: relative; z-index: 2; font-size: 20px; font-weight: 900; text-shadow: 0 2px 5px #000; }
         .game-cover h2 span { color: var(--primary); }
         
-        /* فورم الرفع */
         .upload-box { background: var(--card-bg); border: 1px dashed var(--primary); padding: 15px; border-radius: 15px; margin-bottom: 20px; }
         .upload-box input[type="file"] { display: none; }
         .upload-label { display: flex; flex-direction: column; align-items: center; cursor: pointer; color: var(--text-muted); padding: 15px; border: 1px solid var(--border); border-radius: 10px; background: #000; margin-top: 10px;}
@@ -95,7 +77,6 @@
         .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px; background: #000; border: 1px solid var(--border); border-radius: 8px; color: white; font-family: inherit; font-size: 14px; }
         .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 8px rgba(255,0,60,0.3); }
 
-        /* التقييمات */
         .review-card { background: var(--card-bg); border: 1px solid var(--border); padding: 15px; border-radius: 12px; margin-bottom: 10px; }
         .stars-display { color: var(--star-gold); font-size: 14px; margin-bottom: 5px; }
         .review-text { font-size: 13px; color: #ccc; }
@@ -105,13 +86,11 @@
         .star-rating label { cursor: pointer; color: #444; }
         .star-rating input:checked ~ label, .star-rating label:hover, .star-rating label:hover ~ label { color: var(--star-gold); }
 
-        /* القائمة السفلية */
         .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: #0a0a0c; display: flex; justify-content: space-around; padding: 10px 0; border-top: 1px solid var(--border); z-index: 100; }
         .nav-item { color: var(--text-muted); display: flex; flex-direction: column; align-items: center; font-size: 11px; cursor: pointer; }
         .nav-item i { font-size: 20px; margin-bottom: 4px; }
         .nav-item.active { color: var(--primary); }
 
-        /* نافذة الشرح */
         .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 9999; justify-content: center; align-items: center; padding: 20px; }
         .modal-box { background: var(--card-bg); border: 1px solid var(--primary); border-radius: 15px; padding: 20px; max-width: 400px; text-align: center; }
         .modal-box h3 { color: var(--primary); margin-bottom: 10px; }
@@ -120,7 +99,6 @@
 </head>
 <body>
 
-    <!-- نافذة شرح الوسيط -->
     <div class="modal-overlay" id="mediatorModal">
         <div class="modal-box">
             <h3><i class="fa-solid fa-shield-halved"></i> يعني إيه وسيط آمن؟</h3>
@@ -131,7 +109,6 @@
 
     <header><div class="logo">Fr3on<span> Store</span></div><i class="fa-solid fa-magnifying-glass" style="color:var(--text-muted);"></i></header>
 
-    <!-- 1. الرئيسية -->
     <div id="home" class="section active">
         <div class="hero-banner">
             <h1>وسيطك الآمن <span>للألعاب</span></h1>
@@ -187,7 +164,6 @@
         <div id="home-reviews"></div>
     </div>
 
-    <!-- 2. الشحن -->
     <div id="topup" class="section">
         <h2 style="margin-bottom: 15px;">الشحن الفوري</h2>
         <div class="tabs">
@@ -196,19 +172,16 @@
             <div class="tab-btn" onclick="switchTopupTab('efootball', this)">بيس (eFootball)</div>
         </div>
         
-        <!-- قسم فري فاير -->
         <div id="topup-ff" class="topup-content grid">
             <div class="game-cover" style="background-image: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80');">
                 <h2>شحن <span>فري فاير</span></h2>
             </div>
         </div>
-        <!-- قسم ببجي -->
         <div id="topup-pubg" class="topup-content grid" style="display:none;">
             <div class="game-cover" style="background-image: url('https://images.unsplash.com/photo-1614680376593-902f74cf0d41?auto=format&fit=crop&w=800&q=80');">
                 <h2>شحن <span>ببجي موبايل</span></h2>
             </div>
         </div>
-        <!-- قسم بيس -->
         <div id="topup-efootball" class="topup-content grid" style="display:none;">
             <div class="game-cover" style="background-image: url('https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=800&q=80');">
                 <h2>شحن <span>بيس (eFootball)</span></h2>
@@ -216,7 +189,6 @@
         </div>
     </div>
 
-    <!-- 3. السوق -->
     <div id="market" class="section">
         <h2 style="margin-bottom: 15px;">سوق الحسابات</h2>
         <div class="tabs">
@@ -229,8 +201,10 @@
             <h4 style="margin-bottom: 10px; color:var(--primary);"><i class="fa-solid fa-cloud-arrow-up"></i> اعرض حسابك للبيع</h4>
             <form id="add-account-form" onsubmit="submitAccount(event)">
                 <div class="form-group"><select id="acc-game" style="font-weight:bold;"><option value="ff">فري فاير</option><option value="pubg">ببجي موبايل</option><option value="efootball">بيس</option></select></div>
-                <div class="form-group"><input type="text" id="acc-desc" placeholder="الوصف والسعر (مثال: لفل 65 - سعر 850)" required></div>
-                <div class="form-group"><input type="tel" id="acc-phone" placeholder="رقم واتساب (مطلوب للتواصل)" required></div>
+                <!-- الفلاتر هنا: maxlength 100 -->
+                <div class="form-group"><input type="text" id="acc-desc" placeholder="الوصف والسعر (مثال: لفل 65 - سعر 850)" maxlength="100" required></div>
+                <!-- الفلاتر هنا: أرقام فقط، من 10 لـ 15 رقم -->
+                <div class="form-group"><input type="tel" id="acc-phone" placeholder="رقم واتساب (أرقام فقط)" pattern="[0-9]{10,15}" title="يرجى إدخال رقم هاتف صحيح (10 إلى 15 رقم)" required></div>
                 <div class="form-group">
                     <select id="acc-sell-type" style="font-weight:bold; color:var(--success);">
                         <option value="mediated">🛡️ وسيط آمن (الأفضل)</option>
@@ -247,19 +221,16 @@
             </form>
         </div>
 
-        <!-- سوق فري فاير -->
         <div id="market-ff" class="market-content grid">
             <div class="game-cover" style="background-image: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80');">
                 <h2>حسابات <span>فري فاير</span></h2>
             </div>
         </div>
-        <!-- سوق ببجي -->
         <div id="market-pubg" class="market-content grid" style="display:none;">
             <div class="game-cover" style="background-image: url('https://images.unsplash.com/photo-1614680376593-902f74cf0d41?auto=format&fit=crop&w=800&q=80');">
                 <h2>حسابات <span>ببجي</span></h2>
             </div>
         </div>
-        <!-- سوق بيس -->
         <div id="market-efootball" class="market-content grid" style="display:none;">
             <div class="game-cover" style="background-image: url('https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=800&q=80');">
                 <h2>حسابات <span>بيس</span></h2>
@@ -267,7 +238,6 @@
         </div>
     </div>
 
-    <!-- 4. التقييمات -->
     <div id="reviews" class="section">
         <h2 style="margin-bottom: 15px;">تقييمات العملاء</h2>
         <div class="upload-box" style="border-style: solid;">
@@ -280,8 +250,9 @@
                     <input type="radio" id="star2" name="rating" value="2" /><label for="star2" class="fa-solid fa-star"></label>
                     <input type="radio" id="star1" name="rating" value="1" /><label for="star1" class="fa-solid fa-star"></label>
                 </div>
-                <div class="form-group"><input type="text" id="review-name" placeholder="اسمك (اختياري)"></div>
-                <div class="form-group"><textarea id="review-text" placeholder="اكتب تجربتك..." rows="3" required></textarea></div>
+                <!-- فلاتر الاسم والتقييم -->
+                <div class="form-group"><input type="text" id="review-name" placeholder="اسمك (اختياري)" maxlength="30"></div>
+                <div class="form-group"><textarea id="review-text" placeholder="اكتب تجربتك..." rows="3" maxlength="200" required></textarea></div>
                 <button type="submit" class="btn btn-primary">إرسال</button>
             </form>
         </div>
@@ -339,7 +310,6 @@
         window.closeModal = () => document.getElementById('mediatorModal').style.display = 'none';
 
         function renderTopup() {
-            // تفريغ المحتوى مع الحفاظ على صورة الغلاف (اللي هي أول عنصر في الـ div)
             document.querySelectorAll('.topup-content').forEach(div => {
                 let cover = div.querySelector('.game-cover');
                 div.innerHTML = '';
@@ -350,13 +320,30 @@
             topupProducts.forEach(p => {
                 let safeName = escapeHTML(p.name);
                 let html = `<div class="card"><div class="card-img" style="background-image: url('${p.img}');"></div><div class="card-info"><div class="card-title">${safeName}</div><div class="card-price">${p.price} ج.م</div><a href="https://wa.me/201000250669?text=مهتم بشحن ${safeName} بـ ${p.price}" class="btn btn-wa"><i class="fa-brands fa-whatsapp"></i> اطلب الآن</a></div></div>`;
-                document.getElementById('topup-' + p.game).innerHTML += html; // Adding after the cover
+                document.getElementById('topup-' + p.game).innerHTML += html;
                 if(homeHtml.length < 2) homeHtml += html; 
             });
             document.getElementById('home-products').innerHTML = homeHtml;
         }
 
+        // الفلتر الجديد للصور
         function previewImage(event) { 
+            const file = event.target.files[0];
+            if (!file) return;
+
+            // 1. فلتر النوع (لازم يكون صورة)
+            if (!file.type.startsWith('image/')) {
+                alert("❌ عذراً، يجب رفع صورة فقط (JPG أو PNG).");
+                event.target.value = '';
+                return;
+            }
+            // 2. فلتر الحجم (أقصى حجم 800 كيلوبايت)
+            if (file.size > 800 * 1024) {
+                alert("❌ الصورة كبيرة جداً! الحد الأقصى 800 كيلوبايت. يرجى اختيار صورة أصغر.");
+                event.target.value = '';
+                return;
+            }
+
             const reader = new FileReader(); 
             reader.onload = function() { 
                 const output = document.getElementById('img-preview'); 
@@ -364,7 +351,7 @@
                 output.style.display = 'block'; 
                 document.getElementById('upload-label').innerHTML = '<span style="color:var(--success)">تم اختيار الصورة ✓</span>'; 
             }; 
-            reader.readAsDataURL(event.target.files[0]); 
+            reader.readAsDataURL(file); 
         }
         window.previewImage = previewImage;
 
@@ -372,7 +359,7 @@
             let safeDesc = escapeHTML(acc.desc);
             let isMediated = acc.sellType === 'mediated';
             
-            let targetPhone = isMediated ? "201000250669" : acc.phone;
+            let targetPhone = isMediated ? "201000250669" : acc.phone; // الرقم في الواتساب بس
             let btnClass = isMediated ? "btn-wa" : "btn-direct";
             let btnText = isMediated ? '<i class="fa-solid fa-shield-halved"></i> اطلب عبر الوسيط' : '<i class="fa-brands fa-whatsapp"></i> تواصل مع البايع';
             let badge = isMediated ? '<div class="badge badge-mediated">🛡️ وسيط آمن</div>' : '<div class="badge badge-direct">👤 بيع مباشر</div>';
