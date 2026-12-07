@@ -3,21 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>لوحة التحكم | Fr3on Store</title>
+    <title>System</title> <!-- اسم مبهم عشان محدش يشك -->
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        :root { --bg: #08080a; --card-bg: #121217; --primary: #ff003c; --secondary: #ffc107; --text: #ffffff; --text-muted: #888; --border: #222; }
+        :root { --bg: #08080a; --card-bg: #121217; --primary: #ff003c; --secondary: #7000ff; --text: #ffffff; --text-muted: #888; --border: #222; --success: #00ff88; --warning: #ffc107; }
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
         body { background: var(--bg); color: var(--text); padding-bottom: 80px; overflow-x: hidden; }
         
-        #login-screen { display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; text-align: center; padding: 20px; }
-        .login-box { background: var(--card-bg); padding: 30px 20px; border-radius: 15px; border: 1px solid var(--border); width: 100%; max-width: 400px; box-shadow: 0 0 20px rgba(255, 0, 60, 0.1); }
-        .login-box h1 { color: var(--primary); margin-bottom: 20px; font-size: 26px; }
-        .login-box input { padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: #000; color: white; margin-bottom: 15px; width: 100%; text-align: center; font-size: 15px; outline: none; }
-        .login-box input:focus { border-color: var(--primary); }
-        .login-box .btn { width: 100%; padding: 12px; border-radius: 8px; border: none; font-weight: bold; cursor: pointer; background: var(--primary); color: white; font-size: 16px; transition: 0.3s; }
+        /* شاشات الدخول */
+        .auth-screen { display: none; flex-direction: column; justify-content: center; align-items: center; height: 100vh; padding: 20px; }
+        .auth-screen.active { display: flex; }
+        
+        .auth-box { background: var(--card-bg); padding: 30px 20px; border-radius: 15px; border: 1px solid var(--border); width: 100%; max-width: 400px; box-shadow: 0 0 20px rgba(255, 0, 60, 0.1); text-align: center; }
+        .auth-box h1 { color: var(--primary); margin-bottom: 10px; font-size: 26px; }
+        .auth-box p { color: var(--text-muted); font-size: 13px; margin-bottom: 20px; }
+        .auth-box input { padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: #000; color: white; margin-bottom: 15px; width: 100%; text-align: center; outline: none; font-size: 16px; letter-spacing: 2px; }
+        .auth-box input:focus { border-color: var(--primary); box-shadow: 0 0 10px rgba(255,0,60,0.2); }
+        .btn { padding: 12px; border-radius: 8px; border: none; font-weight: bold; cursor: pointer; background: var(--primary); color: white; font-size: 16px; width: 100%; transition: 0.3s; }
+        .btn:hover { background: #d10031; }
 
+        /* لوحة التحكم */
         #admin-panel { display: none; padding: 20px; animation: fadeIn 0.4s ease; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
         
@@ -25,26 +31,31 @@
         .admin-section.active { display: block; }
         
         header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid var(--border); }
-        .logo { font-size: 22px; font-weight: 900; }
-        .logo span { color: var(--primary); }
-        .logout-btn { background: #333; color: white; border: none; padding: 8px 15px; border-radius: 8px; cursor: pointer; font-weight: bold; font-family: inherit;}
-        
-        .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 15px; padding: 15px; margin-bottom: 15px; }
-        .form-group { margin-bottom: 15px; }
-        .form-group label { display: block; margin-bottom: 8px; color: var(--text-muted); font-size: 14px; font-weight: bold; }
-        .form-group input, .form-group select { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: #000; color: white; font-family: inherit; outline: none; }
-        .form-group input:focus, .form-group select:focus { border-color: var(--primary); }
-        
-        .btn-primary { background: var(--primary); color: white; border: none; padding: 12px; border-radius: 8px; width: 100%; font-weight: bold; cursor: pointer; font-size: 16px; margin-top: 10px;}
-        
-        .item-row { display: flex; justify-content: space-between; align-items: center; background: #000; padding: 12px; border-radius: 10px; margin-bottom: 10px; border: 1px solid #222; }
-        .item-info h4 { font-size: 15px; margin-bottom: 5px; }
-        .item-info p { font-size: 13px; color: var(--primary); font-weight: bold; }
-        
-        .action-btns { display: flex; gap: 8px; }
-        .btn-edit { background: var(--secondary); color: #000; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px;}
-        .btn-delete { background: var(--primary); color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px;}
+        .logo { font-size: 22px; font-weight: 900; color: var(--primary); }
+        .logout-btn { background: #333; color: white; border: none; padding: 8px 15px; border-radius: 8px; cursor: pointer; font-weight: bold; }
 
+        /* الفورم */
+        .form-card { background: var(--card-bg); padding: 15px; border-radius: 15px; border: 1px solid var(--border); margin-bottom: 20px; }
+        .form-group { margin-bottom: 12px; }
+        .form-group label { display: block; margin-bottom: 5px; font-size: 13px; color: var(--text-muted); }
+        .form-group input, .form-group select { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: #000; color: white; outline: none; font-family: inherit; }
+        .form-group input:focus, .form-group select:focus { border-color: var(--primary); }
+
+        /* العناصر */
+        .item-row { display: flex; flex-direction: column; background: var(--card-bg); padding: 15px; border-radius: 10px; margin-bottom: 10px; border: 1px solid var(--border); gap: 10px; }
+        .item-header { display: flex; justify-content: space-between; align-items: center; }
+        .item-title { font-size: 15px; font-weight: bold; color: var(--text); }
+        .item-price { font-size: 14px; color: var(--success); font-weight: bold; }
+        
+        .phone-badge { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: bold; }
+        .phone-mediated { background: rgba(112, 0, 255, 0.15); color: #a87aff; border: 1px solid rgba(112, 0, 255, 0.4); }
+        .phone-direct { background: rgba(255, 255, 255, 0.05); color: #aaa; border: 1px solid #444; }
+
+        .action-btns { display: flex; gap: 8px; justify-content: flex-end; }
+        .btn-edit { background: var(--warning); color: #000; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px; }
+        .btn-delete { background: var(--primary); color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px; }
+
+        /* القائمة السفلية */
         .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: #0a0a0c; display: flex; justify-content: space-around; padding: 10px 0; border-top: 1px solid var(--border); z-index: 100; }
         .nav-item { color: var(--text-muted); display: flex; flex-direction: column; align-items: center; font-size: 11px; cursor: pointer; }
         .nav-item i { font-size: 20px; margin-bottom: 4px; }
@@ -53,73 +64,76 @@
 </head>
 <body>
 
-    <div id="login-screen">
-        <div class="login-box">
-            <h1><i class="fa-solid fa-shield-halved"></i> لوحة الإدارة</h1>
-            <p style="color:var(--text-muted); margin-bottom: 20px; font-size:14px;">هذه الصفحة محمية. يرجى تسجيل الدخول.</p>
-            <input type="email" id="admin-email" placeholder="البريد الإلكتروني">
-            <input type="password" id="admin-pass" placeholder="كلمة المرور">
-            <button class="btn" onclick="login()">دخول</button>
+    <!-- 1. شاشة الكود السري -->
+    <div id="pin-screen" class="auth-screen active">
+        <div class="auth-box">
+            <h1><i class="fa-solid fa-lock"></i> System Locked</h1>
+            <p>أدخل الكود السري للوصول إلى النظام</p>
+            <input type="password" id="secret-pin" placeholder="****" maxlength="10" onkeypress="handleEnter(event)">
+            <button class="btn" onclick="checkPin()">دخول النظام</button>
         </div>
     </div>
 
+    <!-- 2. شاشة الإيميل والباسورد -->
+    <div id="login-screen" class="auth-screen">
+        <div class="auth-box">
+            <h1><i class="fa-solid fa-user-shield"></i> Admin Login</h1>
+            <p>أدخل بيانات حسابك في Firebase</p>
+            <input type="email" id="admin-email" placeholder="البريد الإلكتروني" style="letter-spacing: normal;">
+            <input type="password" id="admin-pass" placeholder="كلمة المرور" style="letter-spacing: normal;">
+            <button class="btn" onclick="login()">تسجيل الدخول</button>
+        </div>
+    </div>
+
+    <!-- 3. لوحة التحكم -->
     <div id="admin-panel">
         <header>
             <div class="logo">Fr3on<span> Admin</span></div>
             <button class="logout-btn" onclick="logout()">خروج</button>
         </header>
 
-        <div id="sec-list" class="admin-section active">
+        <!-- قسم الباقات -->
+        <div id="sec-topups" class="admin-section active">
             <h3 style="margin-bottom: 15px;">إدارة باقات الشحن</h3>
-            <div id="admin-topup-list"></div>
-        </div>
-
-        <div id="sec-add" class="admin-section">
-            <h3 style="margin-bottom: 15px;" id="form-title">إضافة باقة جديدة</h3>
-            <div class="card">
+            
+            <div class="form-card">
+                <h4 style="margin-bottom: 10px;" id="topup-form-title">إضافة باقة</h4>
                 <form onsubmit="saveTopup(event)">
                     <input type="hidden" id="edit-topup-id">
                     <div class="form-group">
-                        <label>اللعبة</label>
                         <select id="add-game" required>
                             <option value="ff">فري فاير</option>
                             <option value="pubg">ببجي</option>
                             <option value="efootball">بيس</option>
                         </select>
                     </div>
-                    <div class="form-group">
-                        <label>اسم الباقة</label>
-                        <input type="text" id="add-name" placeholder="مثال: 310 جوهرة" required>
-                    </div>
-                    <div class="form-group">
-                        <label>السعر (ج.م)</label>
-                        <input type="number" id="add-price" placeholder="مثال: 120" required>
-                    </div>
-                    <div class="form-group">
-                        <label>رابط الصورة (اختياري)</label>
-                        <input type="url" id="add-img" placeholder="https://...">
-                    </div>
-                    <button type="submit" class="btn-primary" id="save-btn">حفظ الباقة</button>
-                    <button type="button" class="btn-primary" style="background:#333; display:none;" id="cancel-btn" onclick="cancelEditTopup()">إلغاء التعديل</button>
+                    <div class="form-group"><input type="text" id="add-name" placeholder="اسم الباقة (مثلاً: 310 جوهرة)" required></div>
+                    <div class="form-group"><input type="number" id="add-price" placeholder="السعر (ج.م)" required></div>
+                    <div class="form-group"><input type="url" id="add-img" placeholder="رابط الصورة (اختياري)"></div>
+                    <button type="submit" class="btn" id="save-btn">حفظ الباقة</button>
+                    <button type="button" class="btn" style="background:#333; margin-top:5px; display:none;" id="cancel-btn" onclick="cancelEditTopup()">إلغاء التعديل</button>
                 </form>
             </div>
+            <div id="admin-topup-list"></div>
         </div>
 
+        <!-- قسم الحسابات -->
         <div id="sec-accounts" class="admin-section">
-            <h3 style="margin-bottom: 15px;">حسابات الزوار (للمراجعة)</h3>
+            <h3 style="margin-bottom: 15px;">حسابات الزوار (الوسيط والمباشر)</h3>
             <div id="admin-accounts-list"></div>
         </div>
 
+        <!-- قسم التقييمات -->
         <div id="sec-reviews" class="admin-section">
             <h3 style="margin-bottom: 15px;">تقييمات الزوار</h3>
             <div id="admin-reviews-list"></div>
         </div>
 
+        <!-- القائمة السفلية -->
         <div class="bottom-nav">
-            <div class="nav-item active" onclick="switchAdminTab('sec-list', this)"><i class="fa-solid fa-list"></i> الباقات</div>
-            <div class="nav-item" onclick="switchAdminTab('sec-add', this)"><i class="fa-solid fa-plus-circle"></i> إضافة</div>
-            <div class="nav-item" onclick="switchAdminTab('sec-accounts', this)"><i class="fa-solid fa-gamepad"></i> الحسابات</div>
-            <div class="nav-item" onclick="switchAdminTab('sec-reviews', this)"><i class="fa-solid fa-star"></i> التقييمات</div>
+            <div class="nav-item active" onclick="switchTab('sec-topups', this)"><i class="fa-solid fa-bolt"></i> الباقات</div>
+            <div class="nav-item" onclick="switchTab('sec-accounts', this)"><i class="fa-solid fa-gamepad"></i> الحسابات</div>
+            <div class="nav-item" onclick="switchTab('sec-reviews', this)"><i class="fa-solid fa-star"></i> التقييمات</div>
         </div>
     </div>
 
@@ -128,77 +142,92 @@
         import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
         import { getFirestore, collection, getDocs, addDoc, updateDoc, doc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-        const firebaseConfig = {
-            apiKey: "AIzaSyAOGC71I0wf9ICP8hWVFeKUE6hLJQcey-A",
-            authDomain: "fr3on-store-663a5.firebaseapp.com",
-            projectId: "fr3on-store-663a5",
-            storageBucket: "fr3on-store-663a5.firebasestorage.app",
-            messagingSenderId: "453052998125",
-            appId: "1:453052998125:web:f48e8f06fea33a88a487e4"
-        };
+        const firebaseConfig = { apiKey: "AIzaSyAOGC71I0wf9ICP8hWVFeKUE6hLJQcey-A", authDomain: "fr3on-store-663a5.firebaseapp.com", projectId: "fr3on-store-663a5", storageBucket: "fr3on-store-663a5.firebasestorage.app", messagingSenderId: "453052998125", appId: "1:453052998125:web:f48e8f06fea33a88a487e4" };
 
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getFirestore(app);
 
+        // ==========================================
+        // 🔐 الكود السري بتاعك (غيره لأي حاجة إنت عايزها)
+        const SECRET_CODE = "Osama_Amk_FARONE"; 
+        // ==========================================
+
         let topupProducts = []; let accounts = []; let reviews = []; let editTopupId = null;
 
         function escapeHTML(str) { let div = document.createElement('div'); div.innerText = str; return div.innerHTML; }
 
+        // 1. التأكد من الكود السري
+        window.handleEnter = function(e) { if(e.key === "Enter") checkPin(); }
+        window.checkPin = function() {
+            const pin = document.getElementById('secret-pin').value;
+            if (pin === SECRET_CODE) {
+                document.getElementById('pin-screen').classList.remove('active');
+                document.getElementById('login-screen').classList.add('active');
+            } else {
+                alert("كود خطأ!");
+                document.getElementById('secret-pin').value = '';
+            }
+        }
+
+        // 2. تسجيل الدخول بـ Firebase
         window.login = async function() {
             const email = document.getElementById('admin-email').value;
             const pass = document.getElementById('admin-pass').value;
             try { await signInWithEmailAndPassword(auth, email, pass); } 
             catch (error) { alert("خطأ في الإيميل أو الباسورد!"); }
         }
+        window.logout = function() { signOut(auth).then(() => window.location.reload()); }
 
-        window.logout = function() { signOut(auth); }
-
-        // ثغرة الواجهة (تم إصلاحها): اللوحة مش هتظهر غير لما Firebase يتأكد من الهوية
+        // 3. حماية إضافية (لو حاول يفتح اللوحة من الكونسول)
         onAuthStateChanged(auth, (user) => {
             if (user) {
-                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('pin-screen').classList.remove('active');
+                document.getElementById('login-screen').classList.remove('active');
                 document.getElementById('admin-panel').style.display = 'block';
                 loadData();
             } else {
-                document.getElementById('login-screen').style.display = 'flex';
                 document.getElementById('admin-panel').style.display = 'none';
-                document.body.innerHTML = ""; // مسح الصفحة لو حاول يلعب في الـ Console
-                window.location.reload();
+                // لو خرج، يرجع لشاشة الكود السري
+                if(document.getElementById('login-screen').classList.contains('active')){
+                     document.getElementById('login-screen').classList.remove('active');
+                     document.getElementById('pin-screen').classList.add('active');
+                }
             }
         });
 
-        window.switchAdminTab = function(secId, navItem) {
+        window.switchTab = function(secId, navItem) {
             document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
             document.getElementById(secId).classList.add('active');
             document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
             navItem.classList.add('active');
-            window.scrollTo(0,0);
         }
 
+        // 4. جلب البيانات
         async function loadData() {
             const tSnap = await getDocs(collection(db, "topups")); topupProducts = tSnap.docs.map(d => ({ id: d.id, ...d.data() }));
             const aSnap = await getDocs(collection(db, "accounts")); accounts = aSnap.docs.map(d => ({ id: d.id, ...d.data() }));
             const rSnap = await getDocs(collection(db, "reviews")); reviews = rSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-            renderAdminList();
+            renderLists();
         }
 
+        // 5. إضافة / تعديل باقة
         window.saveTopup = async function(e) {
             e.preventDefault();
             const game = document.getElementById('add-game').value;
             const name = document.getElementById('add-name').value;
             const price = document.getElementById('add-price').value;
-            let img = document.getElementById('add-img').value || 'https://via.placeholder.com/300x150/111/fff?text=Game+Card';
+            let img = document.getElementById('add-img').value || 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=300&q=80';
 
             if(editTopupId) {
                 await updateDoc(doc(db, "topups", editTopupId), { game, name, price, img });
-                alert("تم تحديث الباقة بنجاح!");
+                alert("تم التحديث!");
             } else {
                 await addDoc(collection(db, "topups"), { game, name, price, img });
-                alert("تمت إضافة الباقة بنجاح!");
+                alert("تمت الإضافة!");
             }
             cancelEditTopup(); loadData();
-            switchAdminTab('sec-list', document.querySelectorAll('.nav-item')[0]);
+            switchTab('sec-topups', document.querySelectorAll('.nav-item')[0]);
         }
 
         window.editTopup = function(id) {
@@ -209,71 +238,83 @@
                 document.getElementById('add-name').value = p.name;
                 document.getElementById('add-price').value = p.price;
                 document.getElementById('add-img').value = p.img;
-                
-                document.getElementById('form-title').innerText = "تعديل الباقة";
+                document.getElementById('topup-form-title').innerText = "تعديل الباقة";
                 document.getElementById('save-btn').innerText = "حفظ التعديلات";
                 document.getElementById('cancel-btn').style.display = 'block';
-                switchAdminTab('sec-add', document.querySelectorAll('.nav-item')[1]);
+                switchTab('sec-topups', document.querySelectorAll('.nav-item')[0]);
             }
         }
 
         window.cancelEditTopup = function() {
             editTopupId = null;
-            document.getElementById('form-title').innerText = "إضافة باقة جديدة";
+            document.getElementById('topup-form-title').innerText = "إضافة باقة";
             document.getElementById('save-btn').innerText = "حفظ الباقة";
             document.getElementById('cancel-btn').style.display = 'none';
             document.querySelector('form').reset();
         }
 
-        function renderAdminList() {
+        // 6. عرض البيانات
+        function renderLists() {
+            // الباقات
             const tList = document.getElementById('admin-topup-list'); tList.innerHTML = '';
-            if(topupProducts.length === 0) tList.innerHTML = '<p style="color:#555;">لا توجد باقات.</p>';
+            if(topupProducts.length === 0) tList.innerHTML = '<p style="color:#555; text-align:center;">لا يوجد باقات.</p>';
             topupProducts.forEach(p => {
                 tList.innerHTML += `
                 <div class="item-row">
-                    <div class="item-info">
-                        <h4>${escapeHTML(p.name)}</h4>
-                        <p>${p.price} ج.م</p>
+                    <div class="item-header">
+                        <span class="item-title">${escapeHTML(p.name)}</span>
+                        <span class="item-price">${p.price} ج.م</span>
                     </div>
                     <div class="action-btns">
-                        <button class="btn-edit" onclick="editTopup('${p.id}')"><i class="fa-solid fa-pen"></i></button>
-                        <button class="btn-delete" onclick="deleteItem('topups', '${p.id}')"><i class="fa-solid fa-trash"></i></button>
+                        <button class="btn-edit" onclick="editTopup('${p.id}')"><i class="fa-solid fa-pen"></i> تعديل</button>
+                        <button class="btn-delete" onclick="deleteItem('topups', '${p.id}')"><i class="fa-solid fa-trash"></i> حذف</button>
                     </div>
                 </div>`;
             });
 
+            // الحسابات
             const aList = document.getElementById('admin-accounts-list'); aList.innerHTML = '';
-            if(accounts.length === 0) aList.innerHTML = '<p style="color:#555;">لا توجد حسابات مضافة.</p>';
+            if(accounts.length === 0) aList.innerHTML = '<p style="color:#555; text-align:center;">لا يوجد حسابات.</p>';
             accounts.forEach(a => {
+                let isMediated = a.sellType === 'mediated';
+                
+                // السحر هنا: رقم البايع يظهرلك إنت بس لو الحساب وسيط
+                let phoneHTML = isMediated ? 
+                    `<div class="phone-badge phone-mediated"><i class="fa-brands fa-whatsapp"></i> رقم البايع: ${a.phone}</div>` : 
+                    `<div class="phone-badge phone-direct">👤 بيع مباشر (إنت ملكش دعوة)</div>`;
+
                 aList.innerHTML += `
                 <div class="item-row">
-                    <div class="item-info">
-                        <h4>${escapeHTML(a.desc)}</h4>
-                        <p>${a.price} ج.م</p>
+                    <div class="item-header">
+                        <span class="item-title">${escapeHTML(a.desc)}</span>
+                        <span class="item-price">${a.price} ج.م</span>
                     </div>
+                    ${phoneHTML}
                     <div class="action-btns">
-                        <button class="btn-delete" onclick="deleteItem('accounts', '${a.id}')"><i class="fa-solid fa-trash"></i></button>
+                        <button class="btn-delete" onclick="deleteItem('accounts', '${a.id}')"><i class="fa-solid fa-trash"></i> حذف</button>
                     </div>
                 </div>`;
             });
 
+            // التقييمات
             const rList = document.getElementById('admin-reviews-list'); rList.innerHTML = '';
-            if(reviews.length === 0) rList.innerHTML = '<p style="color:#555;">لا توجد تقييمات.</p>';
+            if(reviews.length === 0) rList.innerHTML = '<p style="color:#555; text-align:center;">لا يوجد تقييمات.</p>';
             reviews.forEach(r => {
                 rList.innerHTML += `
                 <div class="item-row">
-                    <div class="item-info">
-                        <h4>${escapeHTML(r.name || 'زائر')}</h4>
-                        <p style="color:#ffc107">${'⭐'.repeat(r.rating)}</p>
-                        <p style="color:#fff; font-size:12px; margin-top:5px;">${escapeHTML(r.text)}</p>
+                    <div class="item-header">
+                        <span class="item-title">${escapeHTML(r.name || 'زائر')}</span>
+                        <span style="color:var(--warning);">${'⭐'.repeat(r.rating)}</span>
                     </div>
+                    <p style="font-size:13px; color:#ccc;">${escapeHTML(r.text)}</p>
                     <div class="action-btns">
-                        <button class="btn-delete" onclick="deleteItem('reviews', '${r.id}')"><i class="fa-solid fa-trash"></i></button>
+                        <button class="btn-delete" onclick="deleteItem('reviews', '${r.id}')"><i class="fa-solid fa-trash"></i> حذف</button>
                     </div>
                 </div>`;
             });
         }
 
+        // 7. الحذف
         window.deleteItem = async function(col, id) {
             if(!confirm('هل أنت متأكد من الحذف؟')) return;
             await deleteDoc(doc(db, col, id)); loadData();
