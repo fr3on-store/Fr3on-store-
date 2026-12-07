@@ -156,7 +156,19 @@
 
         let topupProducts = []; let accounts = []; let reviews = []; let orders = []; let editTopupId = null;
 
-        function escapeHTML(str) { let div = document.createElement('div'); div.innerText = str; return div.innerHTML; }
+        // الدالة دي هي اللي بتقتل أي أكواد خبيثة
+        function escapeHTML(str) { 
+            if(str === null || str === undefined) return '';
+            return String(str).replace(/[&<>'"]/g, 
+                tag => ({
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    "'": '&#39;',
+                    '"': '&quot;'
+                }[tag] || tag)
+            );
+        }
 
         window.handleEnter = function(e) { if(e.key === "Enter") checkPin(); }
         window.checkPin = function() {
@@ -256,7 +268,7 @@
                     <div class="card-img" style="background-image: url('${p.img}');"></div>
                     <div class="card-info">
                         <div class="card-title">${escapeHTML(p.name)}</div>
-                        <div class="card-price">${p.price} ج.م</div>
+                        <div class="card-price">${escapeHTML(p.price)} ج.م</div>
                         <div class="card-actions">
                             <button class="btn-edit" onclick="editTopup('${p.id}')"><i class="fa-solid fa-pen"></i></button>
                             <button class="btn-delete" onclick="deleteItem('topups', '${p.id}')"><i class="fa-solid fa-trash"></i></button>
@@ -269,7 +281,8 @@
             if(accounts.length === 0) aList.innerHTML = '<p style="color:#555; grid-column: span 2; text-align:center;">لا يوجد حسابات.</p>';
             accounts.forEach(a => {
                 let isMediated = a.sellType === 'mediated';
-                let phoneHTML = isMediated ? `<div class="phone-text"><i class="fa-brands fa-whatsapp"></i> ${a.phone}</div>` : '';
+                // الفلترة هنا بتمنع أي كود خبيث في رقم الهاتف
+                let phoneHTML = isMediated ? `<div class="phone-text"><i class="fa-brands fa-whatsapp"></i> ${escapeHTML(a.phone)}</div>` : '';
                 let badge = isMediated ? '<div class="badge badge-mediated">🛡️</div>' : '<div class="badge badge-direct">👤</div>';
 
                 aList.innerHTML += `
@@ -278,7 +291,7 @@
                     <div class="card-img" style="background-image: url('${a.img}');"></div>
                     <div class="card-info">
                         <div class="card-title">${escapeHTML(a.desc)}</div>
-                        <div class="card-price">${a.price} ج.م</div>
+                        <div class="card-price">${escapeHTML(a.price)} ج.م</div>
                         ${phoneHTML}
                         <div class="card-actions">
                             <button class="btn-delete" onclick="deleteItem('accounts', '${a.id}')"><i class="fa-solid fa-trash"></i></button>
@@ -295,7 +308,7 @@
                     <div class="card-info">
                         <div class="card-title">${escapeHTML(o.name)}</div>
                         <div style="font-size:12px; color:#ccc; margin-bottom:5px;">${escapeHTML(o.item)}</div>
-                        <div class="card-price">${o.price} ج.م</div>
+                        <div class="card-price">${escapeHTML(o.price)} ج.م</div>
                         <div class="card-actions">
                             <button class="btn-delete" onclick="deleteItem('orders', '${o.id}')"><i class="fa-solid fa-trash"></i></button>
                         </div>
@@ -326,4 +339,4 @@
         }
     </script>
 </body>
-    </html>
+</html>
