@@ -11,16 +11,13 @@
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
         body { background: var(--bg); color: var(--text); padding-bottom: 80px; overflow-x: hidden; }
         
-        /* شاشة الدخول */
         #login-screen { display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; text-align: center; padding: 20px; }
         .login-box { background: var(--card-bg); padding: 30px 20px; border-radius: 15px; border: 1px solid var(--border); width: 100%; max-width: 400px; box-shadow: 0 0 20px rgba(255, 0, 60, 0.1); }
         .login-box h1 { color: var(--primary); margin-bottom: 20px; font-size: 26px; }
         .login-box input { padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: #000; color: white; margin-bottom: 15px; width: 100%; text-align: center; font-size: 15px; outline: none; }
         .login-box input:focus { border-color: var(--primary); }
         .login-box .btn { width: 100%; padding: 12px; border-radius: 8px; border: none; font-weight: bold; cursor: pointer; background: var(--primary); color: white; font-size: 16px; transition: 0.3s; }
-        .login-box .btn:hover { opacity: 0.8; }
 
-        /* لوحة التحكم */
         #admin-panel { display: none; padding: 20px; animation: fadeIn 0.4s ease; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
         
@@ -32,7 +29,6 @@
         .logo span { color: var(--primary); }
         .logout-btn { background: #333; color: white; border: none; padding: 8px 15px; border-radius: 8px; cursor: pointer; font-weight: bold; font-family: inherit;}
         
-        /* الكروت والفورم */
         .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 15px; padding: 15px; margin-bottom: 15px; }
         .form-group { margin-bottom: 15px; }
         .form-group label { display: block; margin-bottom: 8px; color: var(--text-muted); font-size: 14px; font-weight: bold; }
@@ -41,7 +37,6 @@
         
         .btn-primary { background: var(--primary); color: white; border: none; padding: 12px; border-radius: 8px; width: 100%; font-weight: bold; cursor: pointer; font-size: 16px; margin-top: 10px;}
         
-        /* قائمة العناصر للإدارة */
         .item-row { display: flex; justify-content: space-between; align-items: center; background: #000; padding: 12px; border-radius: 10px; margin-bottom: 10px; border: 1px solid #222; }
         .item-info h4 { font-size: 15px; margin-bottom: 5px; }
         .item-info p { font-size: 13px; color: var(--primary); font-weight: bold; }
@@ -50,7 +45,6 @@
         .btn-edit { background: var(--secondary); color: #000; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px;}
         .btn-delete { background: var(--primary); color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px;}
 
-        /* القائمة السفلية */
         .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: #0a0a0c; display: flex; justify-content: space-around; padding: 10px 0; border-top: 1px solid var(--border); z-index: 100; }
         .nav-item { color: var(--text-muted); display: flex; flex-direction: column; align-items: center; font-size: 11px; cursor: pointer; }
         .nav-item i { font-size: 20px; margin-bottom: 4px; }
@@ -59,7 +53,6 @@
 </head>
 <body>
 
-    <!-- شاشة تسجيل الدخول -->
     <div id="login-screen">
         <div class="login-box">
             <h1><i class="fa-solid fa-shield-halved"></i> لوحة الإدارة</h1>
@@ -70,20 +63,17 @@
         </div>
     </div>
 
-    <!-- لوحة التحكم -->
     <div id="admin-panel">
         <header>
             <div class="logo">Fr3on<span> Admin</span></div>
             <button class="logout-btn" onclick="logout()">خروج</button>
         </header>
 
-        <!-- 1. قسم عرض الباقات -->
         <div id="sec-list" class="admin-section active">
             <h3 style="margin-bottom: 15px;">إدارة باقات الشحن</h3>
             <div id="admin-topup-list"></div>
         </div>
 
-        <!-- 2. قسم إضافة/تعديل باقة -->
         <div id="sec-add" class="admin-section">
             <h3 style="margin-bottom: 15px;" id="form-title">إضافة باقة جديدة</h3>
             <div class="card">
@@ -115,19 +105,16 @@
             </div>
         </div>
 
-        <!-- 3. قسم الحسابات المضافة -->
         <div id="sec-accounts" class="admin-section">
             <h3 style="margin-bottom: 15px;">حسابات الزوار (للمراجعة)</h3>
             <div id="admin-accounts-list"></div>
         </div>
 
-        <!-- 4. قسم التقييمات -->
         <div id="sec-reviews" class="admin-section">
             <h3 style="margin-bottom: 15px;">تقييمات الزوار</h3>
             <div id="admin-reviews-list"></div>
         </div>
 
-        <!-- القائمة السفلية للأدمن -->
         <div class="bottom-nav">
             <div class="nav-item active" onclick="switchAdminTab('sec-list', this)"><i class="fa-solid fa-list"></i> الباقات</div>
             <div class="nav-item" onclick="switchAdminTab('sec-add', this)"><i class="fa-solid fa-plus-circle"></i> إضافة</div>
@@ -156,6 +143,8 @@
 
         let topupProducts = []; let accounts = []; let reviews = []; let editTopupId = null;
 
+        function escapeHTML(str) { let div = document.createElement('div'); div.innerText = str; return div.innerHTML; }
+
         window.login = async function() {
             const email = document.getElementById('admin-email').value;
             const pass = document.getElementById('admin-pass').value;
@@ -165,6 +154,7 @@
 
         window.logout = function() { signOut(auth); }
 
+        // ثغرة الواجهة (تم إصلاحها): اللوحة مش هتظهر غير لما Firebase يتأكد من الهوية
         onAuthStateChanged(auth, (user) => {
             if (user) {
                 document.getElementById('login-screen').style.display = 'none';
@@ -173,6 +163,8 @@
             } else {
                 document.getElementById('login-screen').style.display = 'flex';
                 document.getElementById('admin-panel').style.display = 'none';
+                document.body.innerHTML = ""; // مسح الصفحة لو حاول يلعب في الـ Console
+                window.location.reload();
             }
         });
 
@@ -221,8 +213,6 @@
                 document.getElementById('form-title').innerText = "تعديل الباقة";
                 document.getElementById('save-btn').innerText = "حفظ التعديلات";
                 document.getElementById('cancel-btn').style.display = 'block';
-                
-                // الانتقال لصفحة الإضافة
                 switchAdminTab('sec-add', document.querySelectorAll('.nav-item')[1]);
             }
         }
@@ -236,14 +226,13 @@
         }
 
         function renderAdminList() {
-            // 1. عرض الباقات
             const tList = document.getElementById('admin-topup-list'); tList.innerHTML = '';
             if(topupProducts.length === 0) tList.innerHTML = '<p style="color:#555;">لا توجد باقات.</p>';
             topupProducts.forEach(p => {
                 tList.innerHTML += `
                 <div class="item-row">
                     <div class="item-info">
-                        <h4>${p.name}</h4>
+                        <h4>${escapeHTML(p.name)}</h4>
                         <p>${p.price} ج.م</p>
                     </div>
                     <div class="action-btns">
@@ -253,14 +242,13 @@
                 </div>`;
             });
 
-            // 2. عرض الحسابات
             const aList = document.getElementById('admin-accounts-list'); aList.innerHTML = '';
             if(accounts.length === 0) aList.innerHTML = '<p style="color:#555;">لا توجد حسابات مضافة.</p>';
             accounts.forEach(a => {
                 aList.innerHTML += `
                 <div class="item-row">
                     <div class="item-info">
-                        <h4>${a.desc}</h4>
+                        <h4>${escapeHTML(a.desc)}</h4>
                         <p>${a.price} ج.م</p>
                     </div>
                     <div class="action-btns">
@@ -269,16 +257,15 @@
                 </div>`;
             });
 
-            // 3. عرض التقييمات
             const rList = document.getElementById('admin-reviews-list'); rList.innerHTML = '';
             if(reviews.length === 0) rList.innerHTML = '<p style="color:#555;">لا توجد تقييمات.</p>';
             reviews.forEach(r => {
                 rList.innerHTML += `
                 <div class="item-row">
                     <div class="item-info">
-                        <h4>${r.name || 'زائر'}</h4>
+                        <h4>${escapeHTML(r.name || 'زائر')}</h4>
                         <p style="color:#ffc107">${'⭐'.repeat(r.rating)}</p>
-                        <p style="color:#fff; font-size:12px; margin-top:5px;">${r.text}</p>
+                        <p style="color:#fff; font-size:12px; margin-top:5px;">${escapeHTML(r.text)}</p>
                     </div>
                     <div class="action-btns">
                         <button class="btn-delete" onclick="deleteItem('reviews', '${r.id}')"><i class="fa-solid fa-trash"></i></button>
