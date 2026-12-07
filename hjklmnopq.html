@@ -84,6 +84,7 @@
             <button class="logout-btn" onclick="logout()">خروج</button>
         </header>
 
+        <!-- قسم الباقات -->
         <div id="sec-topups" class="admin-section active">
             <h3 style="margin-bottom: 15px;">إدارة الباقات</h3>
             <div class="form-card">
@@ -107,11 +108,13 @@
             <div class="grid" id="admin-topup-list"></div>
         </div>
 
+        <!-- قسم الحسابات -->
         <div id="sec-accounts" class="admin-section">
             <h3 style="margin-bottom: 15px;">إدارة الحسابات</h3>
             <div class="grid" id="admin-accounts-list"></div>
         </div>
 
+        <!-- قسم الطلبات -->
         <div id="sec-orders" class="admin-section">
             <h3 style="margin-bottom: 15px;">إدارة الطلبات</h3>
             <div class="form-card">
@@ -125,6 +128,7 @@
             <div class="grid" id="admin-orders-list"></div>
         </div>
 
+        <!-- قسم التقييمات -->
         <div id="sec-reviews" class="admin-section">
             <h3 style="margin-bottom: 15px;">إدارة التقييمات (مراجعة)</h3>
             <div class="grid" id="admin-reviews-list"></div>
@@ -295,7 +299,8 @@
                 let phoneHTML = isMediated ? `<div class="phone-text"><i class="fa-brands fa-whatsapp"></i> ${escapeHTML(a.phone)}</div>` : '';
                 let badge = isMediated ? '<div class="badge badge-mediated">🛡️</div>' : '<div class="badge badge-direct">👤</div>';
                 
-                let statusOptions = ['قيد المراجعة', 'جاري التنفيذ', 'مكتمل'].map(s => `<option value="${s}" ${a.status === s ? 'selected' : ''}>${s}</option>`).join('');
+                // 👇 تم إضافة "مقبول" هنا عشان الحساب يظهر في الموقع
+                let statusOptions = ['قيد المراجعة', 'مقبول', 'جاري التنفيذ', 'مكتمل'].map(s => `<option value="${s}" ${a.status === s ? 'selected' : ''}>${s}</option>`).join('');
                 let statusSelect = `<select class="status-select" onchange="updateStatus('accounts', '${a.id}', this.value)">${statusOptions}</select>`;
 
                 aList.innerHTML += `
@@ -363,4 +368,4 @@
         }
     </script>
 </body>
-</html>
+    </html>
