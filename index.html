@@ -42,7 +42,7 @@
         .card-info { padding: 12px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; }
         .card-title { font-size: 13px; font-weight: 700; margin-bottom: 5px; }
         .card-price { color: var(--primary); font-size: 16px; font-weight: 900; margin-bottom: 10px; }
-        .btn { display: block; width: 100%; padding: 8px; border-radius: 8px; border: none; font-weight: 700; font-size: 12px; text-align: center; text-decoration: none; cursor: pointer; }
+        .btn { display: block; width: 100%; padding: 8px; border-radius: 8px; border: none; font-weight: 700; font-size: 12px; text-align: center; text-decoration: none; cursor: pointer; transition: 0.2s; }
         .btn-wa { background: var(--wa-green); color: white; }
         .btn-primary { background: var(--primary); color: white; }
 
@@ -53,6 +53,7 @@
         .review-user { font-size: 11px; color: var(--text-muted); margin-top: 8px; text-align: left;}
 
         .tabs { display: flex; gap: 10px; margin-bottom: 20px; overflow-x: auto; padding-bottom: 5px; }
+        .tabs::-webkit-scrollbar { display: none; }
         .tab-btn { background: var(--card-bg); border: 1px solid var(--border); color: var(--text); padding: 8px 18px; border-radius: 20px; font-weight: 700; cursor: pointer; white-space: nowrap; font-size: 13px; }
         .tab-btn.active { background: var(--primary); border-color: var(--primary); color: white; }
         
@@ -61,6 +62,7 @@
         .upload-label { display: flex; flex-direction: column; align-items: center; cursor: pointer; color: var(--text-muted); padding: 15px; border: 1px solid var(--border); border-radius: 10px; background: #000; margin-top: 10px;}
         .form-group { margin-bottom: 12px; }
         .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px; background: #000; border: 1px solid var(--border); border-radius: 8px; color: white; font-family: inherit; }
+        .form-group input:focus, .form-group textarea:focus { border-color: var(--primary); outline: none; }
 
         .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: #0a0a0c; display: flex; justify-content: space-around; padding: 10px 0; border-top: 1px solid var(--border); z-index: 100; }
         .nav-item { color: var(--text-muted); display: flex; flex-direction: column; align-items: center; font-size: 11px; cursor: pointer; }
@@ -71,13 +73,9 @@
         .star-rating input { display: none; }
         .star-rating label { cursor: pointer; color: #444; }
         .star-rating input:checked ~ label, .star-rating label:hover, .star-rating label:hover ~ label { color: var(--star-gold); }
-        #ban-screen { display: none; position: fixed; inset: 0; background: #000; z-index: 9999; text-align: center; padding: 50px 20px; }
-        #ban-screen i { color: var(--primary); font-size: 80px; margin-bottom: 20px; }
     </style>
 </head>
 <body>
-
-    <div id="ban-screen"><i class="fa-solid fa-user-slash"></i><h1>أنت محظور!</h1><p style="color:var(--text-muted); margin-top:10px;">تم حظرك لمدة 3 أيام بسبب مخالفة شروط النشر.</p></div>
 
     <header><div class="logo">Fr3on<span> Store</span></div><i class="fa-solid fa-magnifying-glass" style="color:var(--text-muted);"></i></header>
 
@@ -100,7 +98,10 @@
         <div class="grid" id="home-products"></div>
         <h3 style="margin-bottom: 15px;">أحدث الحسابات المعروضة</h3>
         <div class="grid" id="home-latest-accounts"></div>
-        <div class="promo-banner"><h2>عندك حساب مش محتاجه؟</h2><p>اعرضه للبيع أو الاستبدال في Fr3on Store بأمان تام.</p><button onclick="showSection('market')" class="btn btn-primary" style="width: 150px; margin: 0 auto;">اعرض حسابك</button></div>
+        <div class="promo-banner">
+            <h2>عندك حساب مش محتاجه؟</h2><p style="margin: 10px 0 15px; font-size:13px; color:#888;">اعرضه للبيع أو الاستبدال في Fr3on Store بأمان تام.</p>
+            <button onclick="showSection('market')" class="btn btn-primary" style="width: 150px; margin: 0 auto;">اعرض حسابك</button>
+        </div>
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 15px;"><h3>آراء العملاء</h3><a onclick="showSection('reviews')" style="color:var(--primary); font-size:13px; font-weight:bold; cursor:pointer;">عرض الكل</a></div>
         <div id="home-reviews"></div>
     </div>
@@ -109,8 +110,8 @@
         <h2 style="margin-bottom: 15px;">الشحن الفوري</h2>
         <div class="tabs">
             <div class="tab-btn active" onclick="switchTopupTab('ff', this)">فري فاير</div>
-            <div class="tab-btn" onclick="switchTopupTab('pubg', this)">ببجي</div>
-            <div class="tab-btn" onclick="switchTopupTab('efootball', this)">بيس</div>
+            <div class="tab-btn" onclick="switchTopupTab('pubg', this)">ببجي موبايل</div>
+            <div class="tab-btn" onclick="switchTopupTab('efootball', this)">بيس (eFootball)</div>
         </div>
         <div id="topup-ff" class="topup-content grid"></div>
         <div id="topup-pubg" class="topup-content grid" style="display:none;"></div>
@@ -185,7 +186,9 @@
 
         let topupProducts = []; let accounts = []; let reviews = [];
 
-        // جلب البيانات من سيرفر جوجل
+        // دالة الحماية من الاختراق (XSS Sanitizer)
+        function escapeHTML(str) { let div = document.createElement('div'); div.innerText = str; return div.innerHTML; }
+
         async function loadSiteData() {
             const tSnap = await getDocs(collection(db, "topups")); topupProducts = tSnap.docs.map(d => d.data());
             const aSnap = await getDocs(collection(db, "accounts")); accounts = aSnap.docs.map(d => d.data());
@@ -210,32 +213,48 @@
             document.getElementById('topup-ff').innerHTML = ''; document.getElementById('topup-pubg').innerHTML = ''; document.getElementById('topup-efootball').innerHTML = '';
             let homeHtml = '';
             topupProducts.forEach(p => {
-                let html = `<div class="card"><div class="card-img" style="background-image: url('${p.img}');"></div><div class="card-info"><div class="card-title">${p.name}</div><div class="card-price">${p.price} ج.م</div><a href="https://wa.me/201000250669?text=مهتم بشحن ${p.name} بـ ${p.price}" class="btn btn-wa">اطلب الآن</a></div></div>`;
+                let safeName = escapeHTML(p.name);
+                let html = `<div class="card"><div class="card-img" style="background-image: url('${p.img}');"></div><div class="card-info"><div class="card-title">${safeName}</div><div class="card-price">${p.price} ج.م</div><a href="https://wa.me/201000250669?text=مهتم بشحن ${safeName} بـ ${p.price}" class="btn btn-wa">اطلب الآن</a></div></div>`;
                 document.getElementById('topup-' + p.game).innerHTML += html;
                 if(homeHtml.length < 2) homeHtml += html; 
             });
             document.getElementById('home-products').innerHTML = homeHtml;
         }
 
-        function previewImage(event) { const reader = new FileReader(); reader.onload = function() { const output = document.getElementById('img-preview'); output.src = reader.result; output.style.display = 'block'; document.getElementById('upload-label').innerHTML = '<span style="color:var(--primary)">تم اختيار الصورة ✓</span>'; }; reader.readAsDataURL(event.target.files[0]); }
+        function previewImage(event) { 
+            const reader = new FileReader(); 
+            reader.onload = function() { 
+                const output = document.getElementById('img-preview'); 
+                output.src = reader.result; 
+                output.style.display = 'block'; 
+                document.getElementById('upload-label').innerHTML = '<span style="color:var(--primary)">تم اختيار الصورة ✓</span>'; 
+            }; 
+            reader.readAsDataURL(event.target.files[0]); 
+        }
         window.previewImage = previewImage;
 
         function renderMarket() {
             document.getElementById('market-ff').innerHTML = ''; document.getElementById('market-pubg').innerHTML = ''; document.getElementById('market-efootball').innerHTML = ''; document.getElementById('home-latest-accounts').innerHTML = '';
             let latestHtml = '';
             accounts.forEach(acc => {
-                let html = `<div class="card"><div class="card-img" style="background-image: url('${acc.img}');"></div><div class="card-info"><div class="card-title">${acc.desc}</div><div class="card-price">${acc.price} ج.م</div><a href="https://wa.me/201000250669?text=مهتم بحساب ${acc.desc}" class="btn btn-wa">تواصل واتساب</a></div></div>`;
+                let safeDesc = escapeHTML(acc.desc);
+                let html = `<div class="card"><div class="card-img" style="background-image: url('${acc.img}');"></div><div class="card-info"><div class="card-title">${safeDesc}</div><div class="card-price">${acc.price} ج.م</div><a href="https://wa.me/201000250669?text=مهتم بحساب ${safeDesc}" class="btn btn-wa">تواصل واتساب</a></div></div>`;
                 document.getElementById('market-' + acc.game).innerHTML += html;
             });
             let latest = accounts.slice().reverse();
-            for(let i=0; i<2 && i<latest.length; i++) { latestHtml += `<div class="card"><div class="card-img" style="background-image: url('${latest[i].img}');"></div><div class="card-info"><div class="card-title">${latest[i].desc}</div><div class="card-price">${latest[i].price} ج.م</div><a href="https://wa.me/201000250669?text=مهتم بحساب ${latest[i].desc}" class="btn btn-wa">تواصل</a></div></div>`; }
+            for(let i=0; i<2 && i<latest.length; i++) { 
+                let safeDesc = escapeHTML(latest[i].desc);
+                latestHtml += `<div class="card"><div class="card-img" style="background-image: url('${latest[i].img}');"></div><div class="card-info"><div class="card-title">${safeDesc}</div><div class="card-price">${latest[i].price} ج.م</div><a href="https://wa.me/201000250669?text=مهتم بحساب ${safeDesc}" class="btn btn-wa">تواصل</a></div></div>`; 
+            }
             document.getElementById('home-latest-accounts').innerHTML = latestHtml || '<p style="font-size:12px; color:#555;">لا توجد حسابات حديثة.</p>';
         }
 
         window.submitAccount = async function(e) {
-            e.preventDefault(); const game = document.getElementById('acc-game').value; const desc = document.getElementById('acc-desc').value; const img = document.getElementById('img-preview').src;
+            e.preventDefault(); 
+            const game = document.getElementById('acc-game').value; 
+            const desc = document.getElementById('acc-desc').value; 
+            const img = document.getElementById('img-preview').src;
             if(!img || img.includes('undefined')) { alert("لازم ترفع صورة!"); return; }
-            if (desc.toLowerCase().includes('مخالف')) { document.getElementById('ban-screen').style.display = 'block'; localStorage.setItem('banUntil', Date.now() + 3*24*60*60*1000); return; }
             let priceMatch = desc.match(/\d+/); let price = priceMatch ? priceMatch[0] : "غير محدد";
             await addDoc(collection(db, "accounts"), { game: game, desc: desc, price: price, img: img });
             document.getElementById('add-account-form').reset(); document.getElementById('img-preview').style.display = 'none'; document.getElementById('upload-label').innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i><span>ارفع صورة الحساب</span>';
@@ -248,19 +267,22 @@
             let html = ''; let homeHtml = '';
             reviews.slice().reverse().forEach((rev, index) => {
                 let starsHTML = ''; for(let i=0; i<5; i++) starsHTML += i < rev.rating ? '<i class="fa-solid fa-star"></i>' : '<i class="fa-regular fa-star"></i>';
-                let revHtml = `<div class="review-card"><div class="stars-display">${starsHTML}</div><p class="review-text">${rev.text}</p><p class="review-user">- ${rev.name || 'عميل'}</p></div>`;
+                let safeText = escapeHTML(rev.text);
+                let safeName = escapeHTML(rev.name || 'عميل');
+                let revHtml = `<div class="review-card"><div class="stars-display">${starsHTML}</div><p class="review-text">${safeText}</p><p class="review-user">- ${safeName}</p></div>`;
                 html += revHtml; if(index < 2) homeHtml += revHtml;
             });
             list.innerHTML = html; homeList.innerHTML = homeHtml;
         }
 
         window.submitReview = async function(e) {
-            e.preventDefault(); const rating = document.querySelector('input[name="rating"]:checked').value; const name = document.getElementById('review-name').value; const text = document.getElementById('review-text').value;
+            e.preventDefault(); 
+            const rating = document.querySelector('input[name="rating"]:checked').value; 
+            const name = document.getElementById('review-name').value; 
+            const text = document.getElementById('review-text').value;
             await addDoc(collection(db, "reviews"), { rating: parseInt(rating), name: name, text: text });
             e.target.reset(); alert("شكراً!"); loadSiteData();
         }
-
-        const banUntil = localStorage.getItem('banUntil'); if (banUntil && Date.now() < banUntil) { document.getElementById('ban-screen').style.display = 'block'; }
     </script>
 </body>
 </html>
