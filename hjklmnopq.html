@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>System</title> <!-- اسم مبهم عشان محدش يشك -->
+    <title>Admin | Fr3on Store</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -14,12 +14,11 @@
         /* شاشات الدخول */
         .auth-screen { display: none; flex-direction: column; justify-content: center; align-items: center; height: 100vh; padding: 20px; }
         .auth-screen.active { display: flex; }
-        
         .auth-box { background: var(--card-bg); padding: 30px 20px; border-radius: 15px; border: 1px solid var(--border); width: 100%; max-width: 400px; box-shadow: 0 0 20px rgba(255, 0, 60, 0.1); text-align: center; }
         .auth-box h1 { color: var(--primary); margin-bottom: 10px; font-size: 26px; }
         .auth-box p { color: var(--text-muted); font-size: 13px; margin-bottom: 20px; }
         .auth-box input { padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: #000; color: white; margin-bottom: 15px; width: 100%; text-align: center; outline: none; font-size: 16px; letter-spacing: 2px; }
-        .auth-box input:focus { border-color: var(--primary); box-shadow: 0 0 10px rgba(255,0,60,0.2); }
+        .auth-box input:focus { border-color: var(--primary); }
         .btn { padding: 12px; border-radius: 8px; border: none; font-weight: bold; cursor: pointer; background: var(--primary); color: white; font-size: 16px; width: 100%; transition: 0.3s; }
         .btn:hover { background: #d10031; }
 
@@ -37,29 +36,29 @@
         /* الفورم */
         .form-card { background: var(--card-bg); padding: 15px; border-radius: 15px; border: 1px solid var(--border); margin-bottom: 20px; }
         .form-group { margin-bottom: 12px; }
-        .form-group label { display: block; margin-bottom: 5px; font-size: 13px; color: var(--text-muted); }
-        .form-group input, .form-group select { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: #000; color: white; outline: none; font-family: inherit; }
-        .form-group input:focus, .form-group select:focus { border-color: var(--primary); }
+        .form-group label { display: block; margin-bottom: 5px; font-size: 13px; color: var(--text-muted); font-weight: bold; }
+        .form-group input, .form-group select { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: #000; color: white; outline: none; font-family: inherit; font-size: 14px; }
+        .form-group input:focus, .form-group select:focus { border-color: var(--primary); box-shadow: 0 0 8px rgba(255,0,60,0.2); }
 
-        /* العناصر */
-        .item-row { display: flex; flex-direction: column; background: var(--card-bg); padding: 15px; border-radius: 10px; margin-bottom: 10px; border: 1px solid var(--border); gap: 10px; }
-        .item-header { display: flex; justify-content: space-between; align-items: center; }
+        /* الكروت والعناصر */
+        .item-row { display: flex; flex-direction: column; background: var(--card-bg); padding: 15px; border-radius: 12px; margin-bottom: 10px; border: 1px solid var(--border); gap: 10px; }
+        .item-header { display: flex; justify-content: space-between; align-items: center; width: 100%; }
         .item-title { font-size: 15px; font-weight: bold; color: var(--text); }
-        .item-price { font-size: 14px; color: var(--success); font-weight: bold; }
+        .item-price { font-size: 15px; color: var(--success); font-weight: bold; }
         
-        .phone-badge { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: bold; }
+        .phone-badge { display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: bold; width: fit-content; }
         .phone-mediated { background: rgba(112, 0, 255, 0.15); color: #a87aff; border: 1px solid rgba(112, 0, 255, 0.4); }
         .phone-direct { background: rgba(255, 255, 255, 0.05); color: #aaa; border: 1px solid #444; }
 
-        .action-btns { display: flex; gap: 8px; justify-content: flex-end; }
-        .btn-edit { background: var(--warning); color: #000; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px; }
-        .btn-delete { background: var(--primary); color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px; }
+        .action-btns { display: flex; gap: 8px; justify-content: flex-end; width: 100%; border-top: 1px solid #222; padding-top: 10px; margin-top: 5px; }
+        .btn-edit { background: var(--warning); color: #000; border: none; padding: 8px 15px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px; }
+        .btn-delete { background: var(--primary); color: white; border: none; padding: 8px 15px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px; }
 
         /* القائمة السفلية */
         .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: #0a0a0c; display: flex; justify-content: space-around; padding: 10px 0; border-top: 1px solid var(--border); z-index: 100; }
-        .nav-item { color: var(--text-muted); display: flex; flex-direction: column; align-items: center; font-size: 11px; cursor: pointer; }
+        .nav-item { color: var(--text-muted); display: flex; flex-direction: column; align-items: center; font-size: 11px; cursor: pointer; transition: 0.3s; }
         .nav-item i { font-size: 20px; margin-bottom: 4px; }
-        .nav-item.active { color: var(--primary); }
+        .nav-item.active { color: var(--primary); text-shadow: 0 0 10px rgba(255,0,60,0.5); }
     </style>
 </head>
 <body>
@@ -68,9 +67,9 @@
     <div id="pin-screen" class="auth-screen active">
         <div class="auth-box">
             <h1><i class="fa-solid fa-lock"></i> System Locked</h1>
-            <p>أدخل الكود السري للوصول إلى النظام</p>
-            <input type="password" id="secret-pin" placeholder="****" maxlength="10" onkeypress="handleEnter(event)">
-            <button class="btn" onclick="checkPin()">دخول النظام</button>
+            <p>أدخل الكود السري للوصول للنظام</p>
+            <input type="password" id="secret-pin" placeholder="****" maxlength="15" onkeypress="handleEnter(event)">
+            <button class="btn" onclick="checkPin()">دخول</button>
         </div>
     </div>
 
@@ -97,19 +96,20 @@
             <h3 style="margin-bottom: 15px;">إدارة باقات الشحن</h3>
             
             <div class="form-card">
-                <h4 style="margin-bottom: 10px;" id="topup-form-title">إضافة باقة</h4>
+                <h4 style="margin-bottom: 10px;" id="topup-form-title">إضافة باقة جديدة</h4>
                 <form onsubmit="saveTopup(event)">
                     <input type="hidden" id="edit-topup-id">
                     <div class="form-group">
+                        <label>اللعبة</label>
                         <select id="add-game" required>
                             <option value="ff">فري فاير</option>
                             <option value="pubg">ببجي</option>
                             <option value="efootball">بيس</option>
                         </select>
                     </div>
-                    <div class="form-group"><input type="text" id="add-name" placeholder="اسم الباقة (مثلاً: 310 جوهرة)" required></div>
-                    <div class="form-group"><input type="number" id="add-price" placeholder="السعر (ج.م)" required></div>
-                    <div class="form-group"><input type="url" id="add-img" placeholder="رابط الصورة (اختياري)"></div>
+                    <div class="form-group"><label>اسم الباقة</label><input type="text" id="add-name" placeholder="مثلاً: 310 جوهرة" required></div>
+                    <div class="form-group"><label>السعر (ج.م)</label><input type="number" id="add-price" placeholder="120" required></div>
+                    <div class="form-group"><label>رابط الصورة (اختياري)</label><input type="url" id="add-img" placeholder="https://..."></div>
                     <button type="submit" class="btn" id="save-btn">حفظ الباقة</button>
                     <button type="button" class="btn" style="background:#333; margin-top:5px; display:none;" id="cancel-btn" onclick="cancelEditTopup()">إلغاء التعديل</button>
                 </form>
@@ -119,8 +119,23 @@
 
         <!-- قسم الحسابات -->
         <div id="sec-accounts" class="admin-section">
-            <h3 style="margin-bottom: 15px;">حسابات الزوار (الوسيط والمباشر)</h3>
+            <h3 style="margin-bottom: 15px;">حسابات الزوار (وسيط / مباشر)</h3>
             <div id="admin-accounts-list"></div>
+        </div>
+
+        <!-- قسم الطلبات (يدوي) -->
+        <div id="sec-orders" class="admin-section">
+            <h3 style="margin-bottom: 15px;">الطلبات (تسجيل يدوي)</h3>
+            <div class="form-card">
+                <h4 style="margin-bottom: 10px;">إضافة طلب جديد (لما حد يكلمك واتساب)</h4>
+                <form onsubmit="saveOrder(event)">
+                    <div class="form-group"><label>اسم العميل</label><input type="text" id="order-name" placeholder="اسم العميل" required></div>
+                    <div class="form-group"><label>الطلب (إيه اللي اشتراه)</label><input type="text" id="order-item" placeholder="مثلاً: 310 جوهرة" required></div>
+                    <div class="form-group"><label>السعر</label><input type="number" id="order-price" placeholder="120" required></div>
+                    <button type="submit" class="btn" style="background:var(--success); color:#000;">حفظ الطلب</button>
+                </form>
+            </div>
+            <div id="admin-orders-list"></div>
         </div>
 
         <!-- قسم التقييمات -->
@@ -133,6 +148,7 @@
         <div class="bottom-nav">
             <div class="nav-item active" onclick="switchTab('sec-topups', this)"><i class="fa-solid fa-bolt"></i> الباقات</div>
             <div class="nav-item" onclick="switchTab('sec-accounts', this)"><i class="fa-solid fa-gamepad"></i> الحسابات</div>
+            <div class="nav-item" onclick="switchTab('sec-orders', this)"><i class="fa-solid fa-receipt"></i> الطلبات</div>
             <div class="nav-item" onclick="switchTab('sec-reviews', this)"><i class="fa-solid fa-star"></i> التقييمات</div>
         </div>
     </div>
@@ -148,16 +164,14 @@
         const auth = getAuth(app);
         const db = getFirestore(app);
 
-        // ==========================================
-        // 🔐 الكود السري بتاعك (غيره لأي حاجة إنت عايزها)
+        // 🔐 الكود السري
         const SECRET_CODE = "osos123#"; 
-        // ==========================================
 
-        let topupProducts = []; let accounts = []; let reviews = []; let editTopupId = null;
+        let topupProducts = []; let accounts = []; let reviews = []; let orders = []; let editTopupId = null;
 
         function escapeHTML(str) { let div = document.createElement('div'); div.innerText = str; return div.innerHTML; }
 
-        // 1. التأكد من الكود السري
+        // الدخول
         window.handleEnter = function(e) { if(e.key === "Enter") checkPin(); }
         window.checkPin = function() {
             const pin = document.getElementById('secret-pin').value;
@@ -165,12 +179,10 @@
                 document.getElementById('pin-screen').classList.remove('active');
                 document.getElementById('login-screen').classList.add('active');
             } else {
-                alert("كود خطأ!");
-                document.getElementById('secret-pin').value = '';
+                alert("كود خطأ!"); document.getElementById('secret-pin').value = '';
             }
         }
 
-        // 2. تسجيل الدخول بـ Firebase
         window.login = async function() {
             const email = document.getElementById('admin-email').value;
             const pass = document.getElementById('admin-pass').value;
@@ -179,7 +191,6 @@
         }
         window.logout = function() { signOut(auth).then(() => window.location.reload()); }
 
-        // 3. حماية إضافية (لو حاول يفتح اللوحة من الكونسول)
         onAuthStateChanged(auth, (user) => {
             if (user) {
                 document.getElementById('pin-screen').classList.remove('active');
@@ -188,11 +199,6 @@
                 loadData();
             } else {
                 document.getElementById('admin-panel').style.display = 'none';
-                // لو خرج، يرجع لشاشة الكود السري
-                if(document.getElementById('login-screen').classList.contains('active')){
-                     document.getElementById('login-screen').classList.remove('active');
-                     document.getElementById('pin-screen').classList.add('active');
-                }
             }
         });
 
@@ -203,15 +209,16 @@
             navItem.classList.add('active');
         }
 
-        // 4. جلب البيانات
+        // جلب البيانات
         async function loadData() {
             const tSnap = await getDocs(collection(db, "topups")); topupProducts = tSnap.docs.map(d => ({ id: d.id, ...d.data() }));
             const aSnap = await getDocs(collection(db, "accounts")); accounts = aSnap.docs.map(d => ({ id: d.id, ...d.data() }));
             const rSnap = await getDocs(collection(db, "reviews")); reviews = rSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+            const oSnap = await getDocs(collection(db, "orders")); orders = oSnap.docs.map(d => ({ id: d.id, ...d.data() }));
             renderLists();
         }
 
-        // 5. إضافة / تعديل باقة
+        // إضافة وتعديل الباقات
         window.saveTopup = async function(e) {
             e.preventDefault();
             const game = document.getElementById('add-game').value;
@@ -221,10 +228,10 @@
 
             if(editTopupId) {
                 await updateDoc(doc(db, "topups", editTopupId), { game, name, price, img });
-                alert("تم التحديث!");
+                alert("تم تحديث الباقة!");
             } else {
                 await addDoc(collection(db, "topups"), { game, name, price, img });
-                alert("تمت الإضافة!");
+                alert("تمت إضافة الباقة!");
             }
             cancelEditTopup(); loadData();
             switchTab('sec-topups', document.querySelectorAll('.nav-item')[0]);
@@ -242,20 +249,35 @@
                 document.getElementById('save-btn').innerText = "حفظ التعديلات";
                 document.getElementById('cancel-btn').style.display = 'block';
                 switchTab('sec-topups', document.querySelectorAll('.nav-item')[0]);
+                window.scrollTo(0, 0);
             }
         }
 
         window.cancelEditTopup = function() {
             editTopupId = null;
-            document.getElementById('topup-form-title').innerText = "إضافة باقة";
+            document.getElementById('topup-form-title').innerText = "إضافة باقة جديدة";
             document.getElementById('save-btn').innerText = "حفظ الباقة";
             document.getElementById('cancel-btn').style.display = 'none';
             document.querySelector('form').reset();
         }
 
-        // 6. عرض البيانات
+        // إضافة الطلبات اليدوية
+        window.saveOrder = async function(e) {
+            e.preventDefault();
+            const name = document.getElementById('order-name').value;
+            const item = document.getElementById('order-item').value;
+            const price = document.getElementById('order-price').value;
+            const date = new Date().toLocaleDateString('ar-EG');
+
+            await addDoc(collection(db, "orders"), { name, item, price, date });
+            alert("تم تسجيل الطلب!");
+            e.target.reset();
+            loadData();
+        }
+
+        // عرض البيانات
         function renderLists() {
-            // الباقات
+            // 1. الباقات
             const tList = document.getElementById('admin-topup-list'); tList.innerHTML = '';
             if(topupProducts.length === 0) tList.innerHTML = '<p style="color:#555; text-align:center;">لا يوجد باقات.</p>';
             topupProducts.forEach(p => {
@@ -272,16 +294,16 @@
                 </div>`;
             });
 
-            // الحسابات
+            // 2. الحسابات
             const aList = document.getElementById('admin-accounts-list'); aList.innerHTML = '';
             if(accounts.length === 0) aList.innerHTML = '<p style="color:#555; text-align:center;">لا يوجد حسابات.</p>';
             accounts.forEach(a => {
                 let isMediated = a.sellType === 'mediated';
                 
-                // السحر هنا: رقم البايع يظهرلك إنت بس لو الحساب وسيط
+                // الرقم يظهر إنت بس لو الحساب وسيط
                 let phoneHTML = isMediated ? 
                     `<div class="phone-badge phone-mediated"><i class="fa-brands fa-whatsapp"></i> رقم البايع: ${a.phone}</div>` : 
-                    `<div class="phone-badge phone-direct">👤 بيع مباشر (إنت ملكش دعوة)</div>`;
+                    `<div class="phone-badge phone-direct">👤 بيع مباشر (الزبون بيتفاهم مع البايع)</div>`;
 
                 aList.innerHTML += `
                 <div class="item-row">
@@ -296,7 +318,25 @@
                 </div>`;
             });
 
-            // التقييمات
+            // 3. الطلبات
+            const oList = document.getElementById('admin-orders-list'); oList.innerHTML = '';
+            if(orders.length === 0) oList.innerHTML = '<p style="color:#555; text-align:center;">لا يوجد طلبات.</p>';
+            orders.forEach(o => {
+                oList.innerHTML += `
+                <div class="item-row" style="border-left: 4px solid var(--success);">
+                    <div class="item-header">
+                        <span class="item-title">${escapeHTML(o.name)}</span>
+                        <span class="item-price">${o.price} ج.م</span>
+                    </div>
+                    <span style="color:#ccc; font-size:14px;">${escapeHTML(o.item)}</span>
+                    <span style="color:#555; font-size:12px;">${o.date}</span>
+                    <div class="action-btns">
+                        <button class="btn-delete" onclick="deleteItem('orders', '${o.id}')"><i class="fa-solid fa-trash"></i> حذف</button>
+                    </div>
+                </div>`;
+            });
+
+            // 4. التقييمات
             const rList = document.getElementById('admin-reviews-list'); rList.innerHTML = '';
             if(reviews.length === 0) rList.innerHTML = '<p style="color:#555; text-align:center;">لا يوجد تقييمات.</p>';
             reviews.forEach(r => {
@@ -314,7 +354,7 @@
             });
         }
 
-        // 7. الحذف
+        // الحذف
         window.deleteItem = async function(col, id) {
             if(!confirm('هل أنت متأكد من الحذف؟')) return;
             await deleteDoc(doc(db, col, id)); loadData();
