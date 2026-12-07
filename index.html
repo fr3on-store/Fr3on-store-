@@ -18,7 +18,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
-        /* (نفس التصميم القديم، مفيش تغيير) */
         :root { 
             --bg: #08080a; --card-bg: #121217; --primary: #ff003c; --secondary: #7000ff; --text: #ffffff; --text-muted: #888; --border: #222; --star-gold: #ffc107; --wa-green: #25D366; --success: #00ff88; 
             --ff-color: #00d2ff; --pubg-color: #f2a900; --pes-color: #00ff88;
@@ -30,6 +29,20 @@
         .logo { font-size: 24px; font-weight: 900; color: var(--text); text-shadow: 0 0 10px rgba(255,0,60,0.3); display: flex; align-items: center; gap: 8px; }
         .logo span { color: var(--primary); }
 
+        /* أيقونة البحث */
+        .search-icon { color: var(--text-muted); cursor: pointer; font-size: 22px; transition: 0.3s; }
+        .search-icon:hover { color: var(--primary); transform: scale(1.1); }
+
+        /* شاشة البحث */
+        .search-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 1000; flex-direction: column; padding: 20px; }
+        .search-overlay.active { display: flex; animation: fadeIn 0.3s ease; }
+        .search-header { display: flex; gap: 10px; margin-bottom: 20px; }
+        .search-input { flex: 1; padding: 15px; border-radius: 10px; border: 1px solid var(--border); background: var(--card-bg); color: white; font-size: 16px; outline: none; font-family: inherit;}
+        .search-input:focus { border-color: var(--primary); box-shadow: 0 0 10px rgba(255,0,60,0.3); }
+        .search-close { background: var(--primary); color: white; border: none; padding: 0 20px; border-radius: 10px; cursor: pointer; font-size: 18px; font-weight: bold; }
+        
+        .search-results { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; overflow-y: auto; padding-bottom: 20px; }
+
         .toast { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%); background: var(--success); color: #000; padding: 12px 25px; border-radius: 30px; font-weight: bold; z-index: 10000; display: none; animation: fadeInUp 0.3s; box-shadow: 0 5px 15px rgba(0,255,136,0.4); }
         @keyframes fadeInUp { from { opacity: 0; transform: translate(-50%, 20px); } to { opacity: 1; transform: translate(-50%, 0); } }
 
@@ -37,6 +50,7 @@
         .section.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
+        /* البانر الفخم */
         .hero-banner { position: relative; border-radius: 20px; padding: 40px 20px; text-align: center; background: radial-gradient(circle at center, #1a0b12 0%, #08080a 100%); border: 1px solid rgba(255, 0, 60, 0.4); overflow: hidden; margin-bottom: 30px; box-shadow: 0 20px 50px rgba(0,0,0,0.9), inset 0 0 30px rgba(255, 0, 60, 0.15); display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 220px; }
         .grid-lines { position: absolute; inset: 0; background-image: linear-gradient(rgba(255, 0, 60, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 0, 60, 0.05) 1px, transparent 1px); background-size: 40px 40px; z-index: 1; mask-image: radial-gradient(circle, black 30%, transparent 80%); -webkit-mask-image: radial-gradient(circle, black 30%, transparent 80%); }
         .glow-orb { position: absolute; width: 150px; height: 150px; background: var(--primary); filter: blur(80px); opacity: 0.4; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1; animation: pulseGlow 3s infinite alternate; }
@@ -117,7 +131,6 @@
         .star-rating label { cursor: pointer; color: #444; }
         .star-rating input:checked ~ label, .star-rating label:hover, .star-rating label:hover ~ label { color: var(--star-gold); }
 
-        /* قسم الشروط والدفع */
         .info-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 15px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
         .info-card h3 { color: var(--primary); margin-bottom: 15px; font-size: 18px; display: flex; align-items: center; gap: 10px; }
         .info-card p, .info-card li { font-size: 14px; color: #ccc; line-height: 1.8; margin-bottom: 10px; }
@@ -130,7 +143,6 @@
         .wa-payment-btn { display: flex; align-items: center; justify-content: center; gap: 10px; background: var(--wa-green); color: #fff; text-decoration: none; padding: 15px 30px; border-radius: 30px; font-weight: bold; font-size: 18px; width: 100%; max-width: 300px; transition: 0.3s; }
         .wa-payment-btn:hover { background: #1ebe5d; transform: scale(1.05); box-shadow: 0 0 20px rgba(37, 211, 102, 0.6); }
 
-        /* قسم كيف تشتري */
         .steps-container { display: flex; flex-direction: column; gap: 20px; margin-bottom: 30px; }
         .step-card { display: flex; align-items: flex-start; gap: 15px; background: var(--card-bg); border: 1px solid var(--border); padding: 20px; border-radius: 15px; position: relative; overflow: hidden; transition: 0.3s; }
         .step-card:hover { border-color: var(--primary); transform: translateX(-5px); box-shadow: 0 5px 20px rgba(255,0,60,0.1); }
@@ -152,6 +164,17 @@
 </head>
 <body>
 
+    <!-- شاشة البحث -->
+    <div id="searchOverlay" class="search-overlay">
+        <div class="search-header">
+            <input type="text" id="searchInput" class="search-input" placeholder="ابحث عن باقة أو حساب..." onkeyup="performSearch()">
+            <button class="search-close" onclick="closeSearch()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="search-results" id="searchResults">
+            <!-- النتائج هتظهر هنا -->
+        </div>
+    </div>
+
     <div id="toast" class="toast">تم إرسال طلبك بنجاح!</div>
 
     <div class="modal-overlay" id="mediatorModal">
@@ -164,7 +187,7 @@
 
     <header>
         <div class="logo">Fr3on<span> Store</span></div>
-        <i class="fa-solid fa-magnifying-glass" style="color:var(--text-muted);"></i>
+        <i class="fa-solid fa-magnifying-glass search-icon" onclick="openSearch()"></i>
     </header>
 
     <div id="home" class="section active">
@@ -272,7 +295,6 @@
             <form id="add-account-form" onsubmit="submitAccount(event)">
                 <div class="form-group"><select id="acc-game" style="font-weight:bold;"><option value="ff">فري فاير</option><option value="pubg">ببجي موبايل</option><option value="efootball">بيس</option></select></div>
                 <div class="form-group"><input type="text" id="acc-desc" placeholder="وصف الحساب (مثال: لفل 65 - سكن 12)" maxlength="100" required></div>
-                <!-- خانة السعر الجديدة (منفصلة) -->
                 <div class="form-group"><input type="number" id="acc-price" placeholder="السعر بالجنيه (مثال: 850)" required></div>
                 
                 <div class="form-group"><input type="tel" id="acc-phone" placeholder="رقم واتساب (أرقام فقط)" pattern="[0-9]{10,15}" title="يرجى إدخال رقم هاتف صحيح" required></div>
@@ -480,6 +502,50 @@
         window.openModal = () => document.getElementById('mediatorModal').style.display = 'flex';
         window.closeModal = () => document.getElementById('mediatorModal').style.display = 'none';
 
+        // 🛡️ دوال البحث
+        window.openSearch = function() {
+            document.getElementById('searchOverlay').classList.add('active');
+            document.getElementById('searchInput').focus();
+        }
+        
+        window.closeSearch = function() {
+            document.getElementById('searchOverlay').classList.remove('active');
+            document.getElementById('searchInput').value = '';
+            document.getElementById('searchResults').innerHTML = '';
+        }
+
+        window.performSearch = function() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const resultsContainer = document.getElementById('searchResults');
+            resultsContainer.innerHTML = '';
+            
+            if(query.trim() === '') return;
+
+            let resultsHtml = '';
+
+            // البحث في الباقات
+            topupProducts.forEach(p => {
+                if(p.name.toLowerCase().includes(query)) {
+                    let safeName = escapeHTML(p.name);
+                    resultsHtml += `<div class="card"><div class="card-img" style="background-image: url('${p.img}');"></div><div class="card-info"><div class="card-title">${safeName}</div><div class="card-price">${p.price} ج.م</div><a href="https://wa.me/201000250669?text=مهتم بشحن ${safeName} بـ ${p.price}" class="btn btn-wa"><i class="fa-brands fa-whatsapp"></i> اطلب الآن</a></div></div>`;
+                }
+            });
+
+            // البحث في الحسابات (المعتمدة فقط)
+            let approvedAccounts = accounts.filter(a => a.status === 'مكتمل' || a.status === 'مقبول');
+            approvedAccounts.forEach(acc => {
+                if(acc.desc.toLowerCase().includes(query)) {
+                    resultsHtml += generateAccountHTML(acc);
+                }
+            });
+
+            if(resultsHtml === '') {
+                resultsContainer.innerHTML = '<p style="color:#888; grid-column: span 2; text-align:center; margin-top:20px;">لا توجد نتائج مطابقة لبحثك.</p>';
+            } else {
+                resultsContainer.innerHTML = resultsHtml;
+            }
+        }
+
         function renderTopup() {
             document.querySelectorAll('.topup-content').forEach(div => {
                 let header = div.querySelector('.currency-header');
@@ -550,7 +616,6 @@
                 if (header) div.appendChild(header);
             });
 
-            // الفلتر: بنعرض الحسابات اللي حالتها "مكتمل" أو "مقبول" بس
             let approvedAccounts = accounts.filter(a => a.status === 'مكتمل' || a.status === 'مقبول');
 
             approvedAccounts.forEach(acc => {
@@ -572,7 +637,7 @@
             e.preventDefault(); 
             const game = document.getElementById('acc-game').value; 
             const desc = document.getElementById('acc-desc').value; 
-            const price = document.getElementById('acc-price').value; // السعر بقى منفصل
+            const price = document.getElementById('acc-price').value;
             const phone = document.getElementById('acc-phone').value;
             const sellType = document.getElementById('acc-sell-type').value;
             const img = document.getElementById('img-preview').src;
@@ -584,7 +649,7 @@
             const docRef = await addDoc(collection(db, "accounts"), { 
                 game: game, desc: desc, price: price, img: img, sellType: sellType,
                 phone: publicPhone, 
-                status: "قيد المراجعة" // الحالة الافتراضية
+                status: "قيد المراجعة"
             });
 
             if (sellType === 'mediated') {
@@ -648,4 +713,4 @@
         }
     </script>
 </body>
-    </html>
+        </html>
