@@ -3,85 +3,144 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin | Fr3on Store</title>
+    <title>لوحة التحكم | Fr3on Store</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        :root { --bg: #08080a; --card-bg: #121217; --primary: #ff003c; --secondary: #ffc107; --text: #ffffff; --border: #222; }
+        :root { --bg: #08080a; --card-bg: #121217; --primary: #ff003c; --secondary: #ffc107; --text: #ffffff; --text-muted: #888; --border: #222; }
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
-        body { background: var(--bg); color: var(--text); padding: 20px; }
+        body { background: var(--bg); color: var(--text); padding-bottom: 80px; overflow-x: hidden; }
         
-        /* شاشة تسجيل الدخول */
-        #login-screen { display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; text-align: center; }
-        #login-screen h1 { color: var(--primary); margin-bottom: 20px; font-size: 30px; }
-        #login-screen input { padding: 12px; border-radius: 8px; border: 1px solid #333; background: #000; color: white; margin-bottom: 15px; width: 280px; text-align: center; font-size: 16px; outline: none; }
-        #login-screen input:focus { border-color: var(--primary); }
-        .btn { padding: 12px 20px; border-radius: 8px; border: none; font-weight: bold; cursor: pointer; background: var(--primary); color: white; font-size: 16px; width: 280px; transition: 0.3s; }
-        .btn:hover { opacity: 0.8; }
-        
+        /* شاشة الدخول */
+        #login-screen { display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; text-align: center; padding: 20px; }
+        .login-box { background: var(--card-bg); padding: 30px 20px; border-radius: 15px; border: 1px solid var(--border); width: 100%; max-width: 400px; box-shadow: 0 0 20px rgba(255, 0, 60, 0.1); }
+        .login-box h1 { color: var(--primary); margin-bottom: 20px; font-size: 26px; }
+        .login-box input { padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: #000; color: white; margin-bottom: 15px; width: 100%; text-align: center; font-size: 15px; outline: none; }
+        .login-box input:focus { border-color: var(--primary); }
+        .login-box .btn { width: 100%; padding: 12px; border-radius: 8px; border: none; font-weight: bold; cursor: pointer; background: var(--primary); color: white; font-size: 16px; transition: 0.3s; }
+        .login-box .btn:hover { opacity: 0.8; }
+
         /* لوحة التحكم */
-        #admin-content { display: none; max-width: 800px; margin: 0 auto; }
-        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 15px; }
-        .admin-item { background: var(--card-bg); padding: 15px; border-radius: 10px; margin-bottom: 15px; border: 1px solid var(--border); }
-        .admin-input-group { display: flex; gap: 10px; margin-top: 10px; flex-direction: column; }
-        .admin-input-group input, .admin-input-group select { padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: #000; color: white; outline: none; font-size: 14px;}
+        #admin-panel { display: none; padding: 20px; animation: fadeIn 0.4s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
         
-        .list-item { display: flex; justify-content: space-between; align-items: center; background: #000; padding: 10px; border-radius: 8px; margin-bottom: 8px; font-size: 14px; border: 1px solid #222; }
-        .edit-btn { background: var(--secondary); color: #000; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: bold; margin-left: 5px;}
-        .delete-btn { background: var(--primary); color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: bold;}
+        .admin-section { display: none; }
+        .admin-section.active { display: block; }
+        
+        header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid var(--border); }
+        .logo { font-size: 22px; font-weight: 900; }
+        .logo span { color: var(--primary); }
+        .logout-btn { background: #333; color: white; border: none; padding: 8px 15px; border-radius: 8px; cursor: pointer; font-weight: bold; font-family: inherit;}
+        
+        /* الكروت والفورم */
+        .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 15px; padding: 15px; margin-bottom: 15px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 8px; color: var(--text-muted); font-size: 14px; font-weight: bold; }
+        .form-group input, .form-group select { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: #000; color: white; font-family: inherit; outline: none; }
+        .form-group input:focus, .form-group select:focus { border-color: var(--primary); }
+        
+        .btn-primary { background: var(--primary); color: white; border: none; padding: 12px; border-radius: 8px; width: 100%; font-weight: bold; cursor: pointer; font-size: 16px; margin-top: 10px;}
+        
+        /* قائمة العناصر للإدارة */
+        .item-row { display: flex; justify-content: space-between; align-items: center; background: #000; padding: 12px; border-radius: 10px; margin-bottom: 10px; border: 1px solid #222; }
+        .item-info h4 { font-size: 15px; margin-bottom: 5px; }
+        .item-info p { font-size: 13px; color: var(--primary); font-weight: bold; }
+        
+        .action-btns { display: flex; gap: 8px; }
+        .btn-edit { background: var(--secondary); color: #000; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px;}
+        .btn-delete { background: var(--primary); color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px;}
+
+        /* القائمة السفلية */
+        .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: #0a0a0c; display: flex; justify-content: space-around; padding: 10px 0; border-top: 1px solid var(--border); z-index: 100; }
+        .nav-item { color: var(--text-muted); display: flex; flex-direction: column; align-items: center; font-size: 11px; cursor: pointer; }
+        .nav-item i { font-size: 20px; margin-bottom: 4px; }
+        .nav-item.active { color: var(--primary); }
     </style>
 </head>
 <body>
 
-    <!-- شاشة الدخول -->
+    <!-- شاشة تسجيل الدخول -->
     <div id="login-screen">
-        <h1><i class="fa-solid fa-shield-halved"></i> منطقة محظورة</h1>
-        <p style="color:#888; margin-bottom: 20px; font-size:14px;">سجل دخولك كأدمن للمتجر.</p>
-        <input type="email" id="admin-email" placeholder="البريد الإلكتروني"> <!-- مفيش إيميل مكتوب هنا -->
-        <input type="password" id="admin-pass" placeholder="كلمة المرور">
-        <button class="btn" onclick="login()">دخول</button>
+        <div class="login-box">
+            <h1><i class="fa-solid fa-shield-halved"></i> لوحة الإدارة</h1>
+            <p style="color:var(--text-muted); margin-bottom: 20px; font-size:14px;">هذه الصفحة محمية. يرجى تسجيل الدخول.</p>
+            <input type="email" id="admin-email" placeholder="البريد الإلكتروني">
+            <input type="password" id="admin-pass" placeholder="كلمة المرور">
+            <button class="btn" onclick="login()">دخول</button>
+        </div>
     </div>
 
     <!-- لوحة التحكم -->
-    <div id="admin-content">
-        <div class="header">
-            <h2 style="color:var(--primary);">لوحة التحكم</h2>
-            <button class="btn" style="background:#333; width:auto;" onclick="logout()">تسجيل خروج</button>
+    <div id="admin-panel">
+        <header>
+            <div class="logo">Fr3on<span> Admin</span></div>
+            <button class="logout-btn" onclick="logout()">خروج</button>
+        </header>
+
+        <!-- 1. قسم عرض الباقات -->
+        <div id="sec-list" class="admin-section active">
+            <h3 style="margin-bottom: 15px;">إدارة باقات الشحن</h3>
+            <div id="admin-topup-list"></div>
         </div>
 
-        <!-- إضافة باقة -->
-        <div class="admin-item" id="topup-form-container">
-            <h4 style="margin-bottom: 10px;" id="topup-form-title">إضافة باقة شحن جديدة</h4>
-            <form onsubmit="saveTopup(event)">
-                <input type="hidden" id="edit-topup-id">
-                <div class="admin-input-group">
-                    <select id="add-game" required>
-                        <option value="ff">فري فاير</option>
-                        <option value="pubg">ببجي</option>
-                        <option value="efootball">بيس</option>
-                    </select>
-                </div>
-                <div class="admin-input-group"><input type="text" id="add-name" placeholder="اسم الباقة (مثلاً: 310 جوهرة)" required></div>
-                <div class="admin-input-group"><input type="number" id="add-price" placeholder="السعر بالجنيه" required></div>
-                <div class="admin-input-group"><input type="url" id="add-img" placeholder="رابط الصورة (اختياري)"></div>
-                <button type="submit" class="btn" style="margin-top: 10px;" id="topup-submit-btn">إضافة الباقة</button>
-                <button type="button" onclick="cancelEditTopup()" class="btn" style="margin-top: 5px; background:#555; display:none;" id="topup-cancel-btn">إلغاء التعديل</button>
-            </form>
+        <!-- 2. قسم إضافة/تعديل باقة -->
+        <div id="sec-add" class="admin-section">
+            <h3 style="margin-bottom: 15px;" id="form-title">إضافة باقة جديدة</h3>
+            <div class="card">
+                <form onsubmit="saveTopup(event)">
+                    <input type="hidden" id="edit-topup-id">
+                    <div class="form-group">
+                        <label>اللعبة</label>
+                        <select id="add-game" required>
+                            <option value="ff">فري فاير</option>
+                            <option value="pubg">ببجي</option>
+                            <option value="efootball">بيس</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>اسم الباقة</label>
+                        <input type="text" id="add-name" placeholder="مثال: 310 جوهرة" required>
+                    </div>
+                    <div class="form-group">
+                        <label>السعر (ج.م)</label>
+                        <input type="number" id="add-price" placeholder="مثال: 120" required>
+                    </div>
+                    <div class="form-group">
+                        <label>رابط الصورة (اختياري)</label>
+                        <input type="url" id="add-img" placeholder="https://...">
+                    </div>
+                    <button type="submit" class="btn-primary" id="save-btn">حفظ الباقة</button>
+                    <button type="button" class="btn-primary" style="background:#333; display:none;" id="cancel-btn" onclick="cancelEditTopup()">إلغاء التعديل</button>
+                </form>
+            </div>
         </div>
 
-        <!-- القوائم -->
-        <div class="admin-item"><h4>باقات الشحن</h4><div id="admin-topup-list" style="margin-top:10px;"></div></div>
-        <div class="admin-item"><h4>الحسابات المضافة</h4><div id="admin-accounts-list" style="margin-top:10px;"></div></div>
-        <div class="admin-item"><h4>التقييمات</h4><div id="admin-reviews-list" style="margin-top:10px;"></div></div>
+        <!-- 3. قسم الحسابات المضافة -->
+        <div id="sec-accounts" class="admin-section">
+            <h3 style="margin-bottom: 15px;">حسابات الزوار (للمراجعة)</h3>
+            <div id="admin-accounts-list"></div>
+        </div>
+
+        <!-- 4. قسم التقييمات -->
+        <div id="sec-reviews" class="admin-section">
+            <h3 style="margin-bottom: 15px;">تقييمات الزوار</h3>
+            <div id="admin-reviews-list"></div>
+        </div>
+
+        <!-- القائمة السفلية للأدمن -->
+        <div class="bottom-nav">
+            <div class="nav-item active" onclick="switchAdminTab('sec-list', this)"><i class="fa-solid fa-list"></i> الباقات</div>
+            <div class="nav-item" onclick="switchAdminTab('sec-add', this)"><i class="fa-solid fa-plus-circle"></i> إضافة</div>
+            <div class="nav-item" onclick="switchAdminTab('sec-accounts', this)"><i class="fa-solid fa-gamepad"></i> الحسابات</div>
+            <div class="nav-item" onclick="switchAdminTab('sec-reviews', this)"><i class="fa-solid fa-star"></i> التقييمات</div>
+        </div>
     </div>
 
     <script type="module">
-        // استدعاء مكتبات Firebase
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
         import { getFirestore, collection, getDocs, addDoc, updateDoc, doc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-        // المفتاح بتاعك
         const firebaseConfig = {
             apiKey: "AIzaSyAOGC71I0wf9ICP8hWVFeKUE6hLJQcey-A",
             authDomain: "fr3on-store-663a5.firebaseapp.com",
@@ -97,33 +156,34 @@
 
         let topupProducts = []; let accounts = []; let reviews = []; let editTopupId = null;
 
-        // 1. تسجيل الدخول
         window.login = async function() {
             const email = document.getElementById('admin-email').value;
             const pass = document.getElementById('admin-pass').value;
-            try { 
-                await signInWithEmailAndPassword(auth, email, pass); 
-            } catch (error) { 
-                alert("الإيميل أو الباسورد غلط!"); 
-            }
+            try { await signInWithEmailAndPassword(auth, email, pass); } 
+            catch (error) { alert("خطأ في الإيميل أو الباسورد!"); }
         }
 
-        // 2. تسجيل الخروج
         window.logout = function() { signOut(auth); }
 
-        // 3. مراقبة حالة الدخول (أول ما الموقع يفتح)
         onAuthStateChanged(auth, (user) => {
             if (user) {
                 document.getElementById('login-screen').style.display = 'none';
-                document.getElementById('admin-content').style.display = 'block';
+                document.getElementById('admin-panel').style.display = 'block';
                 loadData();
             } else {
                 document.getElementById('login-screen').style.display = 'flex';
-                document.getElementById('admin-content').style.display = 'none';
+                document.getElementById('admin-panel').style.display = 'none';
             }
         });
 
-        // 4. جلب البيانات من Firebase
+        window.switchAdminTab = function(secId, navItem) {
+            document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+            document.getElementById(secId).classList.add('active');
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            navItem.classList.add('active');
+            window.scrollTo(0,0);
+        }
+
         async function loadData() {
             const tSnap = await getDocs(collection(db, "topups")); topupProducts = tSnap.docs.map(d => ({ id: d.id, ...d.data() }));
             const aSnap = await getDocs(collection(db, "accounts")); accounts = aSnap.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -131,7 +191,6 @@
             renderAdminList();
         }
 
-        // 5. إضافة أو تعديل باقة
         window.saveTopup = async function(e) {
             e.preventDefault();
             const game = document.getElementById('add-game').value;
@@ -141,15 +200,15 @@
 
             if(editTopupId) {
                 await updateDoc(doc(db, "topups", editTopupId), { game, name, price, img });
-                alert("تم التحديث بنجاح!");
+                alert("تم تحديث الباقة بنجاح!");
             } else {
                 await addDoc(collection(db, "topups"), { game, name, price, img });
-                alert("تمت الإضافة بنجاح!");
+                alert("تمت إضافة الباقة بنجاح!");
             }
             cancelEditTopup(); loadData();
+            switchAdminTab('sec-list', document.querySelectorAll('.nav-item')[0]);
         }
 
-        // 6. تجهيز الباقة للتعديل
         window.editTopup = function(id) {
             const p = topupProducts.find(x => x.id === id);
             if(p) {
@@ -158,50 +217,78 @@
                 document.getElementById('add-name').value = p.name;
                 document.getElementById('add-price').value = p.price;
                 document.getElementById('add-img').value = p.img;
-                document.getElementById('topup-form-title').innerText = "تعديل الباقة";
-                document.getElementById('topup-submit-btn').innerText = "حفظ التعديلات";
-                document.getElementById('topup-cancel-btn').style.display = 'block';
-                window.scrollTo(0,0);
+                
+                document.getElementById('form-title').innerText = "تعديل الباقة";
+                document.getElementById('save-btn').innerText = "حفظ التعديلات";
+                document.getElementById('cancel-btn').style.display = 'block';
+                
+                // الانتقال لصفحة الإضافة
+                switchAdminTab('sec-add', document.querySelectorAll('.nav-item')[1]);
             }
         }
 
-        // 7. إلغاء التعديل
         window.cancelEditTopup = function() {
             editTopupId = null;
-            document.getElementById('topup-form-title').innerText = "إضافة باقة شحن جديدة";
-            document.getElementById('topup-submit-btn').innerText = "إضافة";
-            document.getElementById('topup-cancel-btn').style.display = 'none';
-            document.querySelector('#topup-form-container form').reset();
+            document.getElementById('form-title').innerText = "إضافة باقة جديدة";
+            document.getElementById('save-btn').innerText = "حفظ الباقة";
+            document.getElementById('cancel-btn').style.display = 'none';
+            document.querySelector('form').reset();
         }
 
-        // 8. عرض القوائم في لوحة التحكم
         function renderAdminList() {
+            // 1. عرض الباقات
             const tList = document.getElementById('admin-topup-list'); tList.innerHTML = '';
+            if(topupProducts.length === 0) tList.innerHTML = '<p style="color:#555;">لا توجد باقات.</p>';
             topupProducts.forEach(p => {
-                tList.innerHTML += `<div class="list-item"><span>${p.name} (${p.price} ج)</span><div>
-                    <button class="edit-btn" onclick="editTopup('${p.id}')">تعديل</button>
-                    <button class="delete-btn" onclick="deleteItem('topups', '${p.id}')">حذف</button>
-                </div></div>`;
-            });
-
-            const aList = document.getElementById('admin-accounts-list'); aList.innerHTML = accounts.length === 0 ? '<p style="color:#555;">لا يوجد.</p>' : '';
-            accounts.forEach(a => {
-                aList.innerHTML += `<div class="list-item"><span>${a.desc}</span>
-                    <button class="delete-btn" onclick="deleteItem('accounts', '${a.id}')">حذف</button>
+                tList.innerHTML += `
+                <div class="item-row">
+                    <div class="item-info">
+                        <h4>${p.name}</h4>
+                        <p>${p.price} ج.م</p>
+                    </div>
+                    <div class="action-btns">
+                        <button class="btn-edit" onclick="editTopup('${p.id}')"><i class="fa-solid fa-pen"></i></button>
+                        <button class="btn-delete" onclick="deleteItem('topups', '${p.id}')"><i class="fa-solid fa-trash"></i></button>
+                    </div>
                 </div>`;
             });
 
-            const rList = document.getElementById('admin-reviews-list'); rList.innerHTML = reviews.length === 0 ? '<p style="color:#555;">لا يوجد.</p>' : '';
+            // 2. عرض الحسابات
+            const aList = document.getElementById('admin-accounts-list'); aList.innerHTML = '';
+            if(accounts.length === 0) aList.innerHTML = '<p style="color:#555;">لا توجد حسابات مضافة.</p>';
+            accounts.forEach(a => {
+                aList.innerHTML += `
+                <div class="item-row">
+                    <div class="item-info">
+                        <h4>${a.desc}</h4>
+                        <p>${a.price} ج.م</p>
+                    </div>
+                    <div class="action-btns">
+                        <button class="btn-delete" onclick="deleteItem('accounts', '${a.id}')"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>`;
+            });
+
+            // 3. عرض التقييمات
+            const rList = document.getElementById('admin-reviews-list'); rList.innerHTML = '';
+            if(reviews.length === 0) rList.innerHTML = '<p style="color:#555;">لا توجد تقييمات.</p>';
             reviews.forEach(r => {
-                rList.innerHTML += `<div class="list-item"><span>${r.text.substring(0,15)}...</span>
-                    <button class="delete-btn" onclick="deleteItem('reviews', '${r.id}')">حذف</button>
+                rList.innerHTML += `
+                <div class="item-row">
+                    <div class="item-info">
+                        <h4>${r.name || 'زائر'}</h4>
+                        <p style="color:#ffc107">${'⭐'.repeat(r.rating)}</p>
+                        <p style="color:#fff; font-size:12px; margin-top:5px;">${r.text}</p>
+                    </div>
+                    <div class="action-btns">
+                        <button class="btn-delete" onclick="deleteItem('reviews', '${r.id}')"><i class="fa-solid fa-trash"></i></button>
+                    </div>
                 </div>`;
             });
         }
 
-        // 9. الحذف
         window.deleteItem = async function(col, id) {
-            if(!confirm('متأكد من الحذف؟')) return;
+            if(!confirm('هل أنت متأكد من الحذف؟')) return;
             await deleteDoc(doc(db, col, id)); loadData();
         }
     </script>
