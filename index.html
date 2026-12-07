@@ -7,20 +7,22 @@
     
     <title>Fr3on Store | Premium Gaming Market</title>
     
-    <!-- 👇 هنا حط لينك صورة اللوجو (اللي هتظهر في تاب المتصفح) -->
-    <link rel="icon" type="image/jpeg" href="[حط لينك صورة الاستور هنا]">
-    
-    <!-- 👇 هنا حط لينك صورة الاستور (اللي هتظهر في الواتساب) -->
-    <meta property="og:image" content="[حط لينك صورة الاستور هنا]">
+    <!-- صورة الموقع (اللوجو) -->
+    <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/fr3on-store/Fr3on-store-/49c1715027e744c55b4d6b1b6475d46aee145682/file_000000004d7881f4850b4400d8244523.png">
+    <meta property="og:image" content="https://raw.githubusercontent.com/fr3on-store/Fr3on-store-/49c1715027e744c55b4d6b1b6475d46aee145682/file_000000004d7881f4850b4400d8244523.png">
     <meta property="og:title" content="Fr3on Store | متجر الألعاب">
     <meta property="og:description" content="وسيطك الآمن لبيع وشراء حسابات الألعاب والشحن الفوري.">
+    <link rel="canonical" href="https://fr3on-store.github.io/Fr3on-store-/" />
+    <meta property="og:url" content="https://fr3on-store.github.io/Fr3on-store-/" />
 
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
-        /* (نفس التصميم القديم بالظبط) */
-        :root { --bg: #08080a; --card-bg: #121217; --primary: #ff003c; --secondary: #7000ff; --text: #ffffff; --text-muted: #888; --border: #222; --star-gold: #ffc107; --wa-green: #25D366; --success: #00ff88; }
+        :root { 
+            --bg: #08080a; --card-bg: #121217; --primary: #ff003c; --secondary: #7000ff; --text: #ffffff; --text-muted: #888; --border: #222; --star-gold: #ffc107; --wa-green: #25D366; --success: #00ff88; 
+            --ff-color: #00d2ff; --pubg-color: #f2a900; --pes-color: #00ff88;
+        }
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
         body { background: var(--bg); color: var(--text); padding-bottom: 80px; overflow-x: hidden; }
         
@@ -28,46 +30,60 @@
         .logo { font-size: 24px; font-weight: 900; color: var(--text); text-shadow: 0 0 10px rgba(255,0,60,0.3); display: flex; align-items: center; gap: 8px; }
         .logo span { color: var(--primary); }
 
+        .toast { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%); background: var(--success); color: #000; padding: 12px 25px; border-radius: 30px; font-weight: bold; z-index: 10000; display: none; animation: fadeInUp 0.3s; box-shadow: 0 5px 15px rgba(0,255,136,0.4); }
+        @keyframes fadeInUp { from { opacity: 0; transform: translate(-50%, 20px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
         .section { display: none; padding: 20px; animation: fadeIn 0.4s ease; }
         .section.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* البانر الرئيسي (صورة الاستور) */
-        .hero-banner { 
-            position: relative; border-radius: 15px; overflow: hidden; margin-bottom: 25px; height: 190px; 
-            /* 👇 هنا حط لينك صورة الاستور */
-            background: url('[حط لينك صورة الاستور هنا]') center/cover; 
-            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px; 
-            box-shadow: 0 15px 35px rgba(255, 0, 60, 0.25); border: 1px solid rgba(255,0,60,0.3);
+        /* البانر الفخم */
+        .hero-banner {
+            position: relative; border-radius: 20px; padding: 40px 20px; text-align: center;
+            background: radial-gradient(circle at center, #1a0b12 0%, #08080a 100%);
+            border: 1px solid rgba(255, 0, 60, 0.4); overflow: hidden; margin-bottom: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.9), inset 0 0 30px rgba(255, 0, 60, 0.15);
+            display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 220px;
         }
-        .hero-banner::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,8,10,0.8), rgba(8,8,10,0.2)); z-index: 1; }
-        .hero-banner h1 { position: relative; z-index: 2; font-size: 28px; font-weight: 900; margin-bottom: 5px; text-shadow: 0 2px 15px rgba(0,0,0,0.9); }
-        .hero-banner h1 span { color: var(--primary); }
-        .hero-banner p { position: relative; z-index: 2; color: #ddd; font-size: 14px; font-weight: bold; text-shadow: 0 2px 5px #000; }
+        .grid-lines { position: absolute; inset: 0; background-image: linear-gradient(rgba(255, 0, 60, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 0, 60, 0.05) 1px, transparent 1px); background-size: 40px 40px; z-index: 1; mask-image: radial-gradient(circle, black 30%, transparent 80%); -webkit-mask-image: radial-gradient(circle, black 30%, transparent 80%); }
+        .glow-orb { position: absolute; width: 150px; height: 150px; background: var(--primary); filter: blur(80px); opacity: 0.4; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1; animation: pulseGlow 3s infinite alternate; }
+        @keyframes pulseGlow { 0% { opacity: 0.2; transform: translate(-50%, -50%) scale(0.8); } 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1.2); } }
+        .hero-content { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; }
+        .crown-container { margin-bottom: 15px; }
+        .crown-icon { font-size: 55px; color: #fff; text-shadow: 0 0 10px #fff, 0 0 20px var(--star-gold), 0 0 40px var(--primary); animation: floatCrown 4s ease-in-out infinite, shine 2s infinite alternate; }
+        @keyframes floatCrown { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        @keyframes shine { 0% { filter: drop-shadow(0 0 5px var(--star-gold)); } 100% { filter: drop-shadow(0 0 25px var(--star-gold)); } }
+        .hero-title { font-size: 42px; font-weight: 900; line-height: 1.1; letter-spacing: -1px; background: linear-gradient(to bottom, #ffffff 30%, #a0a0a0 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0 10px 20px rgba(0,0,0,0.8); margin-bottom: 5px; }
+        .hero-title span { font-size: 24px; font-weight: 700; letter-spacing: 4px; background: linear-gradient(to right, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: block; margin-top: -5px; filter: drop-shadow(0 0 10px rgba(255,0,60,0.5)); }
+        .hero-subtitle { color: #bbb; font-size: 13px; font-weight: bold; margin-top: 10px; background: rgba(255, 0, 60, 0.1); border: 1px solid rgba(255, 0, 60, 0.3); padding: 6px 20px; border-radius: 20px; }
 
-        .features-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 30px; text-align: center; }
+        .features-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 30px; text-align: center; margin-top: 10px; }
         .feature-item { background: var(--card-bg); padding: 10px 5px; border-radius: 10px; border: 1px solid var(--border); transition: 0.3s; }
-        .feature-item:hover { border-color: var(--primary); transform: translateY(-2px); }
         .feature-item i { color: var(--primary); font-size: 20px; margin-bottom: 5px; }
         .feature-item span { font-size: 10px; display: block; color: var(--text-muted); font-weight: bold; }
 
         .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 30px; }
-        .cat-card { position: relative; border-radius: 15px; overflow: hidden; height: 110px; display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: pointer; transition: 0.3s; background-size: cover; background-position: center; border: 1px solid var(--border); }
-        .cat-card::before { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0.65); z-index: 1; transition: 0.3s; }
-        .cat-card:hover::before { background: rgba(255,0,60,0.5); }
-        .cat-card:hover { transform: translateY(-3px); border-color: var(--primary); box-shadow: 0 8px 20px rgba(255,0,60,0.3); }
-        .cat-card i { position: relative; z-index: 2; font-size: 30px; margin-bottom: 8px; text-shadow: 0 0 10px rgba(0,0,0,0.8); }
-        .cat-card h3 { position: relative; z-index: 2; font-size: 16px; font-weight: 900; text-shadow: 0 2px 5px #000; }
-        .cat-card p { position: relative; z-index: 2; color: var(--primary); font-size: 11px; font-weight: bold; margin-top: 2px; }
+        .cat-card { position: relative; border-radius: 20px; overflow: hidden; height: 140px; display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: pointer; transition: 0.4s; border: 1px solid rgba(255,255,255,0.05); box-shadow: 0 10px 30px rgba(0,0,0,0.6); background: linear-gradient(145deg, #181820, #0a0a0c); }
+        .cat-card:hover { transform: translateY(-5px) scale(1.02); }
+        .cat-card.ff:hover { border-color: var(--ff-color); box-shadow: 0 0 25px rgba(0, 210, 255, 0.3); }
+        .cat-card.pubg:hover { border-color: var(--pubg-color); box-shadow: 0 0 25px rgba(242, 169, 0, 0.3); }
+        .cat-card.pes:hover { border-color: var(--pes-color); box-shadow: 0 0 25px rgba(0, 255, 136, 0.3); }
+        .cat-card.market:hover { border-color: var(--primary); box-shadow: 0 0 25px rgba(255, 0, 60, 0.3); }
+        .cat-card .icon-box { font-size: 45px; margin-bottom: 12px; transition: 0.4s; }
+        .cat-card:hover .icon-box { transform: scale(1.15) translateY(-5px); }
+        .icon-ff { color: var(--ff-color); text-shadow: 0 0 20px rgba(0, 210, 255, 0.8); }
+        .icon-pubg { color: var(--pubg-color); text-shadow: 0 0 20px rgba(242, 169, 0, 0.8); }
+        .icon-pes { color: var(--pes-color); text-shadow: 0 0 20px rgba(0, 255, 136, 0.8); }
+        .icon-market { color: var(--primary); text-shadow: 0 0 20px rgba(255, 0, 60, 0.8); }
+        .cat-card h3 { font-size: 17px; font-weight: 900; text-shadow: 0 2px 5px #000; margin-bottom: 5px; }
+        .cat-card p { color: #fff; font-size: 11px; font-weight: bold; background: rgba(255,255,255,0.1); padding: 3px 12px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.1); }
 
         .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 30px; }
         .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 15px; overflow: hidden; display: flex; flex-direction: column; position: relative; transition: 0.3s; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
         .card:hover { border-color: var(--primary); transform: translateY(-3px); box-shadow: 0 8px 25px rgba(255, 0, 60, 0.2); }
-        
         .badge { position: absolute; top: 10px; right: 10px; padding: 4px 10px; border-radius: 20px; font-size: 10px; font-weight: bold; z-index: 2; display: flex; align-items: center; gap: 4px; }
         .badge-mediated { background: rgba(112, 0, 255, 0.9); color: #fff; border: 1px solid #a87aff; }
         .badge-direct { background: rgba(255, 0, 60, 0.9); color: #fff; border: 1px solid #ff5c7c; }
-
         .card-img { height: 110px; background: #000; background-size: cover; background-position: center; border-bottom: 1px solid var(--border); }
         .card-info { padding: 12px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; }
         .card-title { font-size: 13px; font-weight: 700; margin-bottom: 5px; }
@@ -80,15 +96,18 @@
 
         .tabs { display: flex; gap: 10px; margin-bottom: 20px; overflow-x: auto; padding-bottom: 5px; }
         .tabs::-webkit-scrollbar { display: none; }
-        .tab-btn { background: var(--card-bg); border: 1px solid var(--border); color: var(--text); padding: 8px 18px; border-radius: 20px; font-weight: 700; cursor: pointer; white-space: nowrap; font-size: 13px; }
+        .tab-btn { background: var(--card-bg); border: 1px solid var(--border); color: var(--text); padding: 8px 18px; border-radius: 20px; font-weight: 700; cursor: pointer; white-space: nowrap; font-size: 13px; transition: 0.3s; }
         .tab-btn.active { background: var(--primary); border-color: var(--primary); color: white; box-shadow: 0 0 10px rgba(255,0,60,0.4); }
 
-        /* صور الأغلفة */
-        .game-cover { grid-column: span 2; height: 160px; border-radius: 15px; background-size: cover; background-position: center; position: relative; display: flex; align-items: flex-end; padding: 15px; margin-bottom: 5px; border: 1px solid var(--border); overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.5); }
-        .game-cover::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.95), rgba(0,0,0,0.1)); z-index: 1; }
-        .game-cover h2 { position: relative; z-index: 2; font-size: 22px; font-weight: 900; text-shadow: 0 2px 5px #000; }
-        .game-cover h2 span { color: var(--primary); }
-        
+        .currency-header { grid-column: span 2; display: flex; align-items: center; justify-content: center; gap: 15px; padding: 25px; border-radius: 20px; margin-bottom: 20px; background: linear-gradient(135deg, #15171e, #0a0a0c); border: 1px solid rgba(255,255,255,0.05); box-shadow: 0 8px 25px rgba(0,0,0,0.6); position: relative; overflow: hidden; }
+        .currency-header::before { content: ''; position: absolute; width: 150px; height: 150px; background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%); top: -50px; right: -50px; }
+        .currency-header i { font-size: 50px; position: relative; z-index: 2; }
+        .currency-header h2 { font-size: 24px; font-weight: 900; margin: 0; position: relative; z-index: 2; text-shadow: 0 2px 10px #000; }
+        .currency-header h2 span { color: var(--text); }
+        .ch-ff { border-color: rgba(0, 210, 255, 0.3); box-shadow: inset 0 0 20px rgba(0, 210, 255, 0.1), 0 8px 25px rgba(0,0,0,0.6); }
+        .ch-pubg { border-color: rgba(242, 169, 0, 0.3); box-shadow: inset 0 0 20px rgba(242, 169, 0, 0.1), 0 8px 25px rgba(0,0,0,0.6); }
+        .ch-pes { border-color: rgba(0, 255, 136, 0.3); box-shadow: inset 0 0 20px rgba(0, 255, 136, 0.1), 0 8px 25px rgba(0,0,0,0.6); }
+
         .upload-box { background: var(--card-bg); border: 1px dashed var(--primary); padding: 15px; border-radius: 15px; margin-bottom: 20px; }
         .upload-box input[type="file"] { display: none; }
         .upload-label { display: flex; flex-direction: column; align-items: center; cursor: pointer; color: var(--text-muted); padding: 15px; border: 1px solid var(--border); border-radius: 10px; background: #000; margin-top: 10px;}
@@ -105,6 +124,29 @@
         .star-rating label { cursor: pointer; color: #444; }
         .star-rating input:checked ~ label, .star-rating label:hover, .star-rating label:hover ~ label { color: var(--star-gold); }
 
+        /* قسم الدفع (الواتساب) */
+        .info-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 15px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+        .info-card h3 { color: var(--primary); margin-bottom: 15px; font-size: 18px; display: flex; align-items: center; gap: 10px; }
+        .info-card p, .info-card li { font-size: 14px; color: #ccc; line-height: 1.8; margin-bottom: 10px; }
+        .info-card ul { padding-right: 20px; }
+        
+        .wa-payment-box {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            background: linear-gradient(145deg, #0d1f12, #050a06); border: 2px solid var(--wa-green);
+            border-radius: 15px; padding: 30px 20px; text-align: center; margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.2);
+        }
+        .wa-payment-box i { font-size: 60px; color: var(--wa-green); margin-bottom: 15px; text-shadow: 0 0 20px rgba(37, 211, 102, 0.5); }
+        .wa-payment-box h3 { color: #fff; font-size: 22px; margin-bottom: 10px; }
+        .wa-payment-box p { color: #aaa; font-size: 14px; margin-bottom: 20px; }
+        .wa-payment-btn {
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            background: var(--wa-green); color: #fff; text-decoration: none;
+            padding: 15px 30px; border-radius: 30px; font-weight: bold; font-size: 18px;
+            width: 100%; max-width: 300px; transition: 0.3s;
+        }
+        .wa-payment-btn:hover { background: #1ebe5d; transform: scale(1.05); box-shadow: 0 0 20px rgba(37, 211, 102, 0.6); }
+
         .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: #0a0a0c; display: flex; justify-content: space-around; padding: 10px 0; border-top: 1px solid var(--border); z-index: 100; }
         .nav-item { color: var(--text-muted); display: flex; flex-direction: column; align-items: center; font-size: 11px; cursor: pointer; }
         .nav-item i { font-size: 20px; margin-bottom: 4px; }
@@ -117,6 +159,8 @@
     </style>
 </head>
 <body>
+
+    <div id="toast" class="toast">تم إرسال طلبك بنجاح!</div>
 
     <div class="modal-overlay" id="mediatorModal">
         <div class="modal-box">
@@ -132,11 +176,17 @@
     </header>
 
     <div id="home" class="section active">
-        
-        <!-- البانر (صورة الاستور) -->
         <div class="hero-banner">
-            <h1>وسيطك الآمن <span>للألعاب</span></h1>
-            <p>أفضل أسعار الشحن الفوري، وحسابات موثوقة 100%.</p>
+            <div class="grid-lines"></div>
+            <div class="glow-orb"></div>
+            
+            <div class="hero-content">
+                <div class="crown-container">
+                    <i class="fa-solid fa-crown crown-icon"></i>
+                </div>
+                <h1 class="hero-title">Fr3on <span>Store</span></h1>
+                <p class="hero-subtitle">وسيطك الآمن لبيع وشراء الحسابات</p>
+            </div>
         </div>
 
         <div class="features-bar">
@@ -148,31 +198,25 @@
         
         <h3 style="margin-bottom: 15px;">تصفح الأقسام</h3>
         <div class="cat-grid">
-            <!-- كارت فري فاير -->
-            <!-- 👇 هنا حط لينك صورة فري فاير -->
-            <div class="cat-card" style="background-image: url('[حط لينك صورة فري فاير هنا]');" onclick="goToTab('topup', 'ff')">
-                <i class="fa-solid fa-gem" style="color:#00d2ff"></i>
+            <div class="cat-card ff" onclick="goToTab('topup', 'ff')">
+                <i class="fa-solid fa-gem icon-box icon-ff"></i>
                 <h3>شحن فري فاير</h3>
-                <p>اطلب الآن <i class="fa-solid fa-arrow-left"></i></p>
+                <p>جواهر الآن</p>
             </div>
-            <!-- كارت ببجي -->
-            <!-- 👇 هنا حط لينك صورة ببجي -->
-            <div class="cat-card" style="background-image: url('[حط لينك صورة ببجي هنا]');" onclick="goToTab('topup', 'pubg')">
-                <i class="fa-solid fa-crosshairs" style="color:#ff9900"></i>
+            <div class="cat-card pubg" onclick="goToTab('topup', 'pubg')">
+                <div class="icon-box" style="color: var(--pubg-color); text-shadow: 0 0 20px rgba(242, 169, 0, 0.8); font-weight: 900; font-size: 40px; font-family: 'Arial Black', sans-serif;">UC</div>
                 <h3>شحن ببجي</h3>
-                <p>اطلب الآن <i class="fa-solid fa-arrow-left"></i></p>
+                <p>شدات الآن</p>
             </div>
-            <!-- كارت بيس -->
-            <!-- 👇 هنا حط لينك صورة بيس -->
-            <div class="cat-card" style="background-image: url('[حط لينك صورة بيس هنا]');" onclick="goToTab('topup', 'efootball')">
-                <i class="fa-solid fa-futbol" style="color:#00ff88"></i>
+            <div class="cat-card pes" onclick="goToTab('topup', 'efootball')">
+                <i class="fa-solid fa-futbol icon-box icon-pes"></i>
                 <h3>شحن بيس</h3>
-                <p>اطلب الآن <i class="fa-solid fa-arrow-left"></i></p>
+                <p>كوينز الآن</p>
             </div>
-            <div class="cat-card" style="background-image: url('https://images.unsplash.com/photo-1605806616949-1e87b487cb2a?auto=format&fit=crop&w=500&q=80');" onclick="showSection('market')">
-                <i class="fa-solid fa-gamepad" style="color:#ffc107"></i>
+            <div class="cat-card market" onclick="showSection('market')">
+                <i class="fa-solid fa-gamepad icon-box icon-market"></i>
                 <h3>سوق الحسابات</h3>
-                <p>تصفح الحسابات <i class="fa-solid fa-arrow-left"></i></p>
+                <p>تصفح الحسابات</p>
             </div>
         </div>
 
@@ -182,8 +226,8 @@
         <h3 style="margin-bottom: 15px;">أحدث الحسابات المعروضة</h3>
         <div class="grid" id="home-latest-accounts"></div>
 
-        <div class="promo-banner" style="background: linear-gradient(45deg, #111, #1a1a24); border: 1px solid #333; border-radius: 15px; padding: 20px; text-align: center; margin-bottom: 30px;">
-            <h2>عندك حساب مش محتاجه؟</h2><p style="margin: 10px 0 15px; font-size:13px; color:#888;">اعرضه للبيع أو الاستبدال في Fr3on Store بأمان تام.</p>
+        <div class="promo-banner" style="background: linear-gradient(45deg, #111, #1a1a24); border: 1px solid #333; border-radius: 15px; padding: 20px; text-align: center; margin-bottom: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.5);">
+            <h2 style="font-size: 20px; margin-bottom: 10px;">عندك حساب مش محتاجه؟</h2><p style="margin: 10px 0 15px; font-size:13px; color:#888;">اعرضه للبيع أو الاستبدال في Fr3on Store بأمان تام.</p>
             <button onclick="showSection('market')" class="btn btn-primary" style="width: 150px; margin: 0 auto;">اعرض حسابك</button>
         </div>
         
@@ -203,23 +247,22 @@
             <div class="tab-btn" onclick="switchTopupTab('efootball', this)">بيس (eFootball)</div>
         </div>
         
-        <!-- أغلفة الألعاب في قسم الشحن -->
         <div id="topup-ff" class="topup-content grid">
-            <!-- 👇 هنا حط لينك صورة فري فاير -->
-            <div class="game-cover" style="background-image: url('[حط لينك صورة فري فاير هنا]');">
-                <h2>شحن <span>فري فاير</span></h2>
+            <div class="currency-header ch-ff">
+                <i class="fa-solid fa-gem icon-ff"></i>
+                <h2>جوهرات <span>فري فاير</span></h2>
             </div>
         </div>
         <div id="topup-pubg" class="topup-content grid" style="display:none;">
-            <!-- 👇 هنا حط لينك صورة ببجي -->
-            <div class="game-cover" style="background-image: url('[حط لينك صورة ببجي هنا]');">
-                <h2>شحن <span>ببجي موبايل</span></h2>
+            <div class="currency-header ch-pubg">
+                <div style="color: var(--pubg-color); text-shadow: 0 0 20px rgba(242, 169, 0, 0.8); font-weight: 900; font-size: 45px; font-family: 'Arial Black', sans-serif;">UC</div>
+                <h2>شدات <span>ببجي</span></h2>
             </div>
         </div>
         <div id="topup-efootball" class="topup-content grid" style="display:none;">
-            <!-- 👇 هنا حط لينك صورة بيس -->
-            <div class="game-cover" style="background-image: url('[حط لينك صورة بيس هنا]');">
-                <h2>شحن <span>بيس (eFootball)</span></h2>
+            <div class="currency-header ch-pes">
+                <i class="fa-solid fa-futbol icon-pes"></i>
+                <h2>كوينز <span>بيس</span></h2>
             </div>
         </div>
     </div>
@@ -238,7 +281,7 @@
             <form id="add-account-form" onsubmit="submitAccount(event)">
                 <div class="form-group"><select id="acc-game" style="font-weight:bold;"><option value="ff">فري فاير</option><option value="pubg">ببجي موبايل</option><option value="efootball">بيس</option></select></div>
                 <div class="form-group"><input type="text" id="acc-desc" placeholder="الوصف والسعر (مثال: لفل 65 - سعر 850)" maxlength="100" required></div>
-                <div class="form-group"><input type="tel" id="acc-phone" placeholder="رقم واتساب (أرقام فقط)" pattern="[0-9]{10,15}" title="يرجى إدخال رقم هاتف صحيح (10 إلى 15 رقم)" required></div>
+                <div class="form-group"><input type="tel" id="acc-phone" placeholder="رقم واتساب (أرقام فقط)" pattern="[0-9]{10,15}" title="يرجى إدخال رقم هاتف صحيح" required></div>
                 <div class="form-group">
                     <select id="acc-sell-type" style="font-weight:bold; color:var(--success);">
                         <option value="mediated">🛡️ وسيط آمن (الأفضل)</option>
@@ -255,27 +298,27 @@
             </form>
         </div>
 
-        <!-- أغلفة الألعاب في قسم السوق -->
         <div id="market-ff" class="market-content grid">
-            <!-- 👇 هنا حط لينك صورة فري فاير -->
-            <div class="game-cover" style="background-image: url('[حط لينك صورة فري فاير هنا]');">
+            <div class="currency-header ch-ff">
+                <i class="fa-solid fa-gem icon-ff"></i>
                 <h2>حسابات <span>فري فاير</span></h2>
             </div>
         </div>
         <div id="market-pubg" class="market-content grid" style="display:none;">
-            <!-- 👇 هنا حط لينك صورة ببجي -->
-            <div class="game-cover" style="background-image: url('[حط لينك صورة ببجي هنا]');">
+            <div class="currency-header ch-pubg">
+                <div style="color: var(--pubg-color); text-shadow: 0 0 20px rgba(242, 169, 0, 0.8); font-weight: 900; font-size: 45px; font-family: 'Arial Black', sans-serif;">UC</div>
                 <h2>حسابات <span>ببجي</span></h2>
             </div>
         </div>
         <div id="market-efootball" class="market-content grid" style="display:none;">
-            <!-- 👇 هنا حط لينك صورة بيس -->
-            <div class="game-cover" style="background-image: url('[حط لينك صورة بيس هنا]');">
+            <div class="currency-header ch-pes">
+                <i class="fa-solid fa-futbol icon-pes"></i>
                 <h2>حسابات <span>بيس</span></h2>
             </div>
         </div>
     </div>
 
+    <!-- قسم التقييمات -->
     <div id="reviews" class="section">
         <h2 style="margin-bottom: 15px;">تقييمات العملاء</h2>
         <div class="upload-box" style="border-style: solid;">
@@ -296,11 +339,37 @@
         <div id="reviews-list"></div>
     </div>
 
+    <!-- قسم الشروط والدفع (واتساب) -->
+    <div id="terms" class="section">
+        <h2 style="margin-bottom: 15px;">الشروط والدفع</h2>
+        
+        <div class="info-card">
+            <h3><i class="fa-solid fa-shield-halved"></i> شروط وأحكام المتجر</h3>
+            <ul>
+                <li>المتجر يعمل كوسيط آمن بين البائع والمشتري، ونضمن حق الطرفين.</li>
+                <li>يجب على المشتري تغيير بيانات الحساب فوراً بعد الاستلام لتجنب الاسترجاع.</li>
+                <li>لا يحق للمشتري استرداد المبلغ بعد تسليم بيانات الحساب.</li>
+                <li>في حالة "البيع المباشر"، المتجر غير مسؤول عن أي نصب يحدث بين الطرفين.</li>
+                <li>يُمنع منعاً باتاً رفع صور أو محتوى مخالف، وسيتم حظر المخالف لمدة 3 أيام.</li>
+            </ul>
+        </div>
+
+        <div class="wa-payment-box">
+            <i class="fa-brands fa-whatsapp"></i>
+            <h3>الدفع والاستفسار</h3>
+            <p>لضمان أمانك التام، كل عمليات الدفع، التحويلات، والتواصل بتتم عبر <strong style="color:var(--wa-green);">الواتساب الرسمي</strong> فقط. ابعتلنا رسالة وهنرد عليك فوراً.</p>
+            <a href="https://wa.me/201000250669?text=مرحباً، أريد الاستفسار عن الدفع في Fr3on Store" class="wa-payment-btn">
+                <i class="fa-brands fa-whatsapp"></i> تواصل واتساب
+            </a>
+        </div>
+    </div>
+
     <div class="bottom-nav" id="main-nav">
         <div class="nav-item active" onclick="showSection('home', this)"><i class="fa-solid fa-house"></i> الرئيسية</div>
         <div class="nav-item" onclick="showSection('topup', this)"><i class="fa-solid fa-bolt"></i> الشحن</div>
         <div class="nav-item" onclick="showSection('market', this)"><i class="fa-solid fa-shop"></i> السوق</div>
         <div class="nav-item" onclick="showSection('reviews', this)"><i class="fa-solid fa-star"></i> التقييمات</div>
+        <div class="nav-item" onclick="showSection('terms', this)"><i class="fa-solid fa-circle-info"></i> الشروط والدفع</div>
     </div>
 
     <script type="module">
@@ -319,6 +388,13 @@
             return String(str).replace(/[&<>'"]/g, 
                 tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
             );
+        }
+
+        window.showToast = function(msg) {
+            const toast = document.getElementById('toast');
+            toast.innerText = msg;
+            toast.style.display = 'block';
+            setTimeout(() => { toast.style.display = 'none'; }, 3000);
         }
 
         async function loadSiteData() {
@@ -353,9 +429,9 @@
 
         function renderTopup() {
             document.querySelectorAll('.topup-content').forEach(div => {
-                let cover = div.querySelector('.game-cover');
+                let header = div.querySelector('.currency-header');
                 div.innerHTML = '';
-                if (cover) div.appendChild(cover);
+                if (header) div.appendChild(header);
             });
 
             let homeHtml = '';
@@ -416,9 +492,9 @@
 
         function renderMarket() {
             document.querySelectorAll('.market-content').forEach(div => {
-                let cover = div.querySelector('.game-cover');
+                let header = div.querySelector('.currency-header');
                 div.innerHTML = '';
-                if (cover) div.appendChild(cover);
+                if (header) div.appendChild(header);
             });
 
             accounts.forEach(acc => {
@@ -445,19 +521,27 @@
             if(!img || img.includes('undefined')) { alert("لازم ترفع صورة!"); return; }
             let priceMatch = desc.match(/\d+/); let price = priceMatch ? priceMatch[0] : "غير محدد";
             
-            await addDoc(collection(db, "accounts"), { game: game, desc: desc, phone: phone, sellType: sellType, price: price, img: img });
+            await addDoc(collection(db, "accounts"), { 
+                game: game, desc: desc, phone: phone, sellType: sellType, price: price, img: img,
+                status: "قيد المراجعة"
+            });
             
             document.getElementById('add-account-form').reset(); 
             document.getElementById('img-preview').style.display = 'none'; 
             document.getElementById('upload-label').innerHTML = '<i class="fa-solid fa-image"></i><span>ارفع صورة الحساب</span>';
-            alert("تم الإرسال بنجاح!"); loadSiteData();
+            
+            showToast("✅ تم إرسال حسابك بنجاح. سيتم مراجعته قريباً.");
+            loadSiteData();
         }
 
         function renderReviews() {
             const list = document.getElementById('reviews-list'); const homeList = document.getElementById('home-reviews');
-            if(reviews.length === 0) { list.innerHTML = '<p style="color:var(--text-muted); text-align:center; font-size:13px;">لا توجد تقييمات.</p>'; homeList.innerHTML = '<p style="color:var(--text-muted); font-size:13px;">لا توجد تقييمات.</p>'; return; }
+            
+            let approvedReviews = reviews.filter(r => r.status === 'approved');
+
+            if(approvedReviews.length === 0) { list.innerHTML = '<p style="color:var(--text-muted); text-align:center; font-size:13px;">لا توجد تقييمات.</p>'; homeList.innerHTML = '<p style="color:var(--text-muted); font-size:13px;">لا توجد تقييمات.</p>'; return; }
             let html = ''; let homeHtml = '';
-            reviews.slice().reverse().forEach((rev, index) => {
+            approvedReviews.slice().reverse().forEach((rev, index) => {
                 let starsHTML = ''; for(let i=0; i<5; i++) starsHTML += i < rev.rating ? '<i class="fa-solid fa-star"></i>' : '<i class="fa-regular fa-star"></i>';
                 let safeText = escapeHTML(rev.text);
                 let safeName = escapeHTML(rev.name || 'عميل');
@@ -484,9 +568,17 @@
             const text = document.getElementById('review-text').value;
 
             try {
-                await addDoc(collection(db, "reviews"), { rating: parseInt(rating), name: name, text: text, createdAt: Date.now() });
+                await addDoc(collection(db, "reviews"), { 
+                    rating: parseInt(rating), 
+                    name: name, 
+                    text: text, 
+                    createdAt: Date.now(),
+                    status: 'pending' 
+                });
                 localStorage.setItem('lastReviewTime', Date.now());
-                e.target.reset(); alert("شكراً لتقييمك! ❤️"); loadSiteData();
+                e.target.reset(); 
+                showToast("✅ شكراً لتقييمك! سيتم نشره بعد المراجعة.");
+                loadSiteData();
             } catch (error) { alert("حدث خطأ!"); }
         }
     </script>
