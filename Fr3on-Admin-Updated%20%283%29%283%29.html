@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System | Fr3on</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --bg: #08080a; --card-bg: #121217; --primary: #ff003c; --text: #ffffff; --text-muted: #888; --border: #222; --success: #00ff88; --warning: #ffc107; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body { background: var(--bg); color: var(--text); padding-bottom: 80px; overflow-x: hidden; display: none; }
+        
+        .auth-screen { display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; padding: 20px; }
+        .auth-box { background: var(--card-bg); padding: 30px 20px; border-radius: 15px; border: 1px solid var(--border); width: 100%; max-width: 400px; box-shadow: 0 0 20px rgba(255, 0, 60, 0.1); text-align: center; }
+        .auth-box h1 { color: var(--primary); margin-bottom: 10px; font-size: 26px; }
+        .auth-box p { color: var(--text-muted); font-size: 13px; margin-bottom: 20px; }
+        .auth-box input { padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: #000; color: white; margin-bottom: 15px; width: 100%; text-align: center; outline: none; font-size: 16px; letter-spacing: 2px; }
+        .auth-box input:focus { border-color: var(--primary); }
+        .btn { padding: 12px; border-radius: 8px; border: none; font-weight: bold; cursor: pointer; background: var(--primary); color: white; font-size: 16px; width: 100%; transition: 0.3s; }
+        .btn:hover { background: #d10031; }
+
+        #admin-panel { display: none; padding: 20px; animation: fadeIn 0.4s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .admin-section { display: none; }
+        .admin-section.active { display: block; }
+        
+        header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid var(--border); }
+        .logo { font-size: 24px; font-weight: 900; color: var(--primary); }
+        .logout-btn { background: #333; color: white; border: none; padding: 8px 15px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+
+        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 30px; }
+        .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 15px; overflow: hidden; display: flex; flex-direction: column; position: relative; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+        
+        .badge { position: absolute; top: 10px; right: 10px; padding: 4px 10px; border-radius: 20px; font-size: 10px; font-weight: bold; z-index: 2; display: flex; align-items: center; gap: 4px; }
+        .badge-mediated { background: rgba(112, 0, 255, 0.9); color: #fff; border: 1px solid #a87aff; }
+        .badge-direct { background: rgba(255, 0, 60, 0.9); color: #fff; border: 1px solid #ff5c7c; }
+
+        .card-img { height: 100px; background: #000; background-size: contain; background-repeat: no-repeat; background-position: center; border-bottom: 1px solid var(--border); }
+        .card-info { padding: 12px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; }
+        .card-title { font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+        .card-price { color: var(--success); font-size: 16px; font-weight: 900; margin-bottom: 10px; }
+        .phone-text { font-size: 11px; color: #a87aff; font-weight: bold; margin-bottom: 10px; background: rgba(112,0,255,0.1); padding: 4px; border-radius: 5px; text-align: center;}
+
+        .status-select { width: 100%; padding: 8px; margin-bottom: 10px; border-radius: 6px; background: #000; color: #fff; border: 1px solid #555; font-size: 12px; font-weight: bold; outline: none; }
+        .status-select:focus { border-color: var(--primary); }
+
+        .card-actions { display: flex; gap: 5px; margin-top: 10px; }
+        .btn-edit { flex: 1; background: var(--warning); color: #000; border: none; padding: 6px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 12px; }
+        .btn-delete { flex: 1; background: var(--primary); color: white; border: none; padding: 6px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 12px; }
+        .btn-approve { flex: 1; background: var(--success); color: #000; border: none; padding: 6px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 12px; }
+
+        .image-tools { background:#09090c; border:1px solid #333; border-radius:10px; padding:12px; }
+        .image-preview-wrap { width:100%; max-width:360px; margin:10px auto; background:#000; border:1px dashed #555; border-radius:10px; overflow:hidden; display:flex; align-items:center; justify-content:center; min-height:150px; }
+        #add-img-preview { display:block; max-width:100%; max-height:260px; object-fit:contain; }
+        .image-tools select, .image-tools input[type=range] { width:100%; margin-top:6px; }
+        .image-meta { color:#aaa; font-size:11px; text-align:center; margin-top:6px; }
+        .form-card { background: var(--card-bg); padding: 15px; border-radius: 15px; border: 1px solid var(--primary); margin-bottom: 20px; }
+        .form-group { margin-bottom: 12px; }
+        .form-group label { display: block; margin-bottom: 5px; font-size: 13px; color: var(--text-muted); font-weight: bold; }
+        .form-group input, .form-group select { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: #000; color: white; outline: none; font-family: inherit; font-size: 14px; }
+        
+        .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: #0a0a0c; display: flex; justify-content: space-around; padding: 10px 0; border-top: 1px solid var(--border); z-index: 100; }
+        .nav-item { color: var(--text-muted); display: flex; flex-direction: column; align-items: center; font-size: 11px; cursor: pointer; transition: 0.3s; }
+        .nav-item i { font-size: 20px; margin-bottom: 4px; }
+        .nav-item.active { color: var(--primary); }
+
+        .review-status-badge { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 10px; font-weight: bold; margin-bottom: 10px; }
+        .status-pending { background: rgba(255, 193, 7, 0.2); color: #ffc107; border: 1px solid #ffc107; }
+        .status-approved { background: rgba(0, 255, 136, 0.2); color: #00ff88; border: 1px solid #00ff88; }
+    
+        @media (max-width: 600px) {
+            #admin-panel { padding: 12px; }
+            .grid { grid-template-columns: 1fr; }
+            .bottom-nav { justify-content: flex-start; overflow-x: auto; gap: 12px; padding: 9px 12px; }
+            .nav-item { min-width: 58px; flex: 0 0 auto; }
+            header { gap: 10px; flex-wrap: wrap; }
+            header a { font-size: 11px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="login-screen" class="auth-screen">
+        <div class="auth-box">
+            <h1><i class="fa-solid fa-user-shield"></i> Admin Login</h1>
+            <p>أدخل بياناتك</p>
+            <input type="email" id="admin-email" placeholder="البريد الإلكتروني" style="letter-spacing: normal;">
+            <input type="password" id="admin-pass" placeholder="كلمة المرور" style="letter-spacing: normal;">
+            <button class="btn" onclick="login()">تسجيل الدخول</button>
+        </div>
+    </div>
+
+    <div id="admin-panel">
+        <header>
+            <div class="logo">Fr3on<span> Admin</span></div>
+            <div style="display:flex;gap:8px;align-items:center"><a href="./index.html?view=store" style="color:#fff;text-decoration:none;background:#333;padding:10px 12px;border-radius:8px;font-weight:bold">فتح المتجر والتعديل المباشر</a><button class="logout-btn" onclick="logout()">خروج</button></div>
+        </header>
+
+        <!-- قسم الباقات -->
+        <div id="sec-topups" class="admin-section active">
+            <h3 style="margin-bottom: 15px;">إدارة الباقات</h3>
+            <div class="form-card">
+                <h4 style="margin-bottom: 10px; color:var(--primary);" id="topup-form-title">إضافة باقة</h4>
+                <form onsubmit="saveTopup(event)">
+                    <input type="hidden" id="edit-topup-id">
+                    <div class="form-group">
+                        <select id="add-game" required>
+                            <option value="ff">فري فاير</option>
+                            <option value="pubg">ببجي</option>
+                            <option value="efootball">بيس</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><input type="text" id="add-name" placeholder="اسم الباقة" required></div>
+                    <div class="form-group"><input type="number" id="add-price" placeholder="السعر" required></div>
+                    <div class="form-group image-tools">
+                        <label for="add-img-file">صورة الباقة من المعرض أو الكاميرا</label>
+                        <input type="file" id="add-img-file" accept="image/*" style="width:100%;padding:10px;background:#000;color:#fff;border:1px solid #333;border-radius:8px">
+                        <div class="image-preview-wrap"><img id="add-img-preview" alt="معاينة صورة الباقة" style="display:none"><span id="add-img-placeholder" style="color:#888;font-size:12px">معاينة الصورة هتظهر هنا</span></div>
+                        <div class="image-meta" id="image-meta">اختار صورة من جهازك</div>
+                        <label for="image-ratio">أبعاد الصورة</label>
+                        <select id="image-ratio"><option value="original" selected>الأبعاد الأصلية</option><option value="1:1">مربع 1:1</option><option value="4:3">4:3</option><option value="16:9">عريض 16:9</option></select>
+                        <label for="image-fit">طريقة ملء الصورة</label>
+                        <select id="image-fit"><option value="contain" selected>إظهار الصورة كاملة</option><option value="cover">ملء الإطار مع قص الأطراف</option></select>
+                        <label for="image-quality">جودة وحجم الملف: <span id="image-quality-value">85%</span></label>
+                        <input type="range" id="image-quality" min="50" max="100" value="85" step="5">
+                        <button type="button" class="btn" id="remove-image-btn" style="background:#333;margin-top:8px">إزالة الصورة المختارة</button>
+                    </div>
+                    <div class="form-group"><label><input type="checkbox" id="add-test" style="width:auto;"> باقة تجريبية (لا تظهر للزوار)</label></div>
+                    <div class="form-group"><label><input type="checkbox" id="add-visible" checked style="width:auto;"> إظهار الباقة للزوار</label></div>
+                    <button type="submit" class="btn" id="save-btn">حفظ</button>
+                    <button type="button" class="btn" style="background:#333; margin-top:5px; display:none;" id="cancel-btn" onclick="cancelEditTopup()">إلغاء</button>
+                </form>
+            </div>
+            <div class="grid" id="admin-topup-list"></div>
+        </div>
+
+        <!-- قسم الحسابات -->
+        <div id="sec-accounts" class="admin-section">
+            <h3 style="margin-bottom: 15px;">إدارة الحسابات</h3>
+            <div class="form-card"><p style="font-size:12px;color:#aaa;margin-bottom:10px">قبل نشر قواعد الأمان الجديدة، انقل أرقام الحسابات القديمة إلى المجموعة الخاصة حتى لا تظل ظاهرة في المستندات العامة.</p><button class="btn" type="button" onclick="migratePrivatePhones()">تأمين أرقام الحسابات القديمة</button></div>
+            <div class="grid" id="admin-accounts-list"></div>
+        </div>
+
+        <!-- قسم الطلبات -->
+        <div id="sec-orders" class="admin-section">
+            <h3 style="margin-bottom: 15px;">إدارة الطلبات</h3>
+            <div class="form-card">
+                <form onsubmit="saveOrder(event)">
+                    <div class="form-group"><input type="text" id="order-name" placeholder="اسم العميل" required></div>
+                    <div class="form-group"><input type="text" id="order-item" placeholder="تفاصيل الطلب" required></div>
+                    <div class="form-group"><input type="number" id="order-price" placeholder="السعر" required></div>
+                    <button type="submit" class="btn" style="background:var(--success); color:#000;">حفظ</button>
+                </form>
+            </div>
+            <div class="grid" id="admin-orders-list"></div>
+        </div>
+
+
+        <div id="sec-complaints" class="admin-section">
+            <h3 style="margin-bottom:15px">البلاغات والشكاوى</h3>
+            <div class="grid" id="admin-complaints-list"></div>
+        </div>
+
+        <!-- إدارة أدوار الموظفين -->
+        <div id="sec-staff" class="admin-section">
+            <h3 style="margin-bottom:15px">إدارة صلاحيات الفريق</h3>
+            <div class="form-card">
+                <p style="font-size:12px;color:#aaa;margin-bottom:10px">أنشئ حساب الموظف أولاً من Firebase Authentication، ثم ضع UID الخاص به هنا. لا تضع كلمة المرور في هذه اللوحة.</p>
+                <form onsubmit="saveStaffRole(event)">
+                    <div class="form-group"><input id="staff-uid" type="text" maxlength="128" placeholder="Firebase Auth UID" required></div>
+                    <div class="form-group"><select id="staff-role"><option value="customer_service">خدمة العملاء</option><option value="reports">خدمة البلاغات</option><option value="audit">المراجعة والجودة (Audit)</option></select></div>
+                    <button class="btn" type="submit">إضافة / تفعيل الدور</button>
+                </form>
+            </div>
+            <div class="grid" id="admin-staff-list"></div>
+        </div>
+
+
+        <!-- إعدادات أرقام واتساب -->
+        <div id="sec-whatsapp" class="admin-section">
+            <h3 style="margin-bottom:15px">إعدادات التواصل عبر واتساب</h3>
+            <div class="form-card">
+                <p style="font-size:12px;color:#aaa;margin-bottom:10px">اكتب الأرقام بصيغة دولية من غير + أو مسافات. الرقم يُستخدم في رسائل المتجر والبلاغات.</p>
+                <div class="form-group"><label for="wa-service-number">رقم خدمة العملاء</label><input id="wa-service-number" type="tel" inputmode="numeric" placeholder="مثال: 201xxxxxxxxx" maxlength="15"></div>
+                <div class="form-group"><label for="wa-reports-number">رقم البلاغات</label><input id="wa-reports-number" type="tel" inputmode="numeric" placeholder="اتركه فارغًا لاستخدام رقم خدمة العملاء تلقائيًا" maxlength="15"></div>
+                <h4 style="margin:16px 0 8px;color:var(--primary)">قوالب الرسائل (يمكنك استخدام {item} و{price} و{game} و{desc})</h4>
+                <div class="form-group"><label>استفسار الدفع</label><textarea id="wa-template-payment" rows="2" style="width:100%;padding:10px;background:#000;color:#fff;border:1px solid #333;border-radius:8px"></textarea></div>
+                <div class="form-group"><label>التواصل مع البلاغات</label><textarea id="wa-template-reports" rows="2" style="width:100%;padding:10px;background:#000;color:#fff;border:1px solid #333;border-radius:8px"></textarea></div>
+                <div class="form-group"><label>طلب شحن باقة</label><textarea id="wa-template-topup" rows="2" style="width:100%;padding:10px;background:#000;color:#fff;border:1px solid #333;border-radius:8px"></textarea></div>
+                <div class="form-group"><label>شراء حساب عبر الوسيط</label><textarea id="wa-template-mediated-buy" rows="2" style="width:100%;padding:10px;background:#000;color:#fff;border:1px solid #333;border-radius:8px"></textarea></div>
+                <div class="form-group"><label>شراء حساب مباشر</label><textarea id="wa-template-direct-buy" rows="2" style="width:100%;padding:10px;background:#000;color:#fff;border:1px solid #333;border-radius:8px"></textarea></div>
+                <div class="form-group"><label>بيع حساب عبر الوسيط</label><textarea id="wa-template-mediated-sale" rows="2" style="width:100%;padding:10px;background:#000;color:#fff;border:1px solid #333;border-radius:8px"></textarea></div>
+                <div class="form-group"><label>بيع حساب مباشر</label><textarea id="wa-template-direct-sale" rows="2" style="width:100%;padding:10px;background:#000;color:#fff;border:1px solid #333;border-radius:8px"></textarea></div>
+                <div class="form-group"><label>رسالة استلام الطلب للموظف</label><textarea id="wa-template-staff-accepted" rows="3" style="width:100%;padding:10px;background:#000;color:#fff;border:1px solid #333;border-radius:8px"></textarea></div>
+                <div class="form-group"><label>رسالة العثور على مشتري للموظف</label><textarea id="wa-template-staff-buyer-found" rows="3" style="width:100%;padding:10px;background:#000;color:#fff;border:1px solid #333;border-radius:8px"></textarea></div>
+                <button class="btn" type="button" onclick="saveWhatsAppSettings()">حفظ أرقام وقوالب واتساب</button>
+                <p id="wa-settings-status" style="font-size:12px;color:#aaa;margin-top:10px"></p>
+            </div>
+        </div>
+
+        <!-- قسم التقييمات -->
+        <div id="sec-reviews" class="admin-section">
+            <h3 style="margin-bottom: 15px;">إدارة التقييمات (مراجعة)</h3>
+            <div class="grid" id="admin-reviews-list"></div>
+        </div>
+
+        <div class="bottom-nav">
+            <div class="nav-item active" onclick="switchTab('sec-topups', this)"><i class="fa-solid fa-bolt"></i> الباقات</div>
+            <div class="nav-item" onclick="switchTab('sec-accounts', this)"><i class="fa-solid fa-gamepad"></i> الحسابات</div>
+            <div class="nav-item" onclick="switchTab('sec-orders', this)"><i class="fa-solid fa-receipt"></i> الطلبات</div>
+            <div class="nav-item" onclick="switchTab('sec-reviews', this)"><i class="fa-solid fa-star"></i> التقييمات</div>
+            <div class="nav-item" onclick="switchTab('sec-staff', this)"><i class="fa-solid fa-users-gear"></i> الفريق</div>
+            <div class="nav-item" onclick="switchTab('sec-whatsapp', this)"><i class="fa-brands fa-whatsapp"></i> واتساب</div>
+            <div class="nav-item" onclick="switchTab('sec-complaints', this)"><i class="fa-solid fa-flag"></i> البلاغات</div>
+        </div>
+    </div>
+
+    <script type="module">
+        // الوصول للوحة لا يعتمد على رابط سري؛ Firebase Auth + UID وقواعد Firestore هي الحماية الفعلية.
+        document.body.style.display = 'block';
+
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getFirestore, collection, getDocs, getDoc, addDoc, updateDoc, doc, deleteDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = { apiKey: "AIzaSyAOGC71I0wf9ICP8hWVFeKUE6hLJQcey-A", authDomain: "fr3on-store-663a5.firebaseapp.com", projectId: "fr3on-store-663a5", storageBucket: "fr3on-store-663a5.firebasestorage.app", messagingSenderId: "453052998125", appId: "1:453052998125:web:f48e8f06fea33a88a487e4" };
+
+        // رفع الصور يتم إلى Cloudinary؛ بيانات Firebase تظل مسؤولة عن الحسابات والروابط فقط.
+        const CLOUDINARY_CLOUD_NAME = 'waa2wvyw';
+        const CLOUDINARY_UPLOAD_PRESET = 'fr3on_images';
+        async function uploadImageToCloudinary(file) {
+            if (!file || !file.type || !file.type.startsWith('image/')) throw new Error('الملف المختار ليس صورة صحيحة.');
+            if (file.size > 10 * 1024 * 1024) throw new Error('حجم الصورة بعد التجهيز يجب ألا يتجاوز 10 ميجابايت.');
+            const formData = new FormData();
+            formData.append('file', file);
+            formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+            formData.append('folder', 'fr3on-store/topups');
+            let response;
+            try {
+                response = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, { method: 'POST', body: formData });
+            } catch (networkError) {
+                throw new Error('تعذر الاتصال بخدمة تخزين الصور. تحقق من الإنترنت وحاول مرة أخرى.');
+            }
+            let result = {};
+            try { result = await response.json(); } catch (_) {}
+            if (!response.ok) {
+                const detail = result && result.error && result.error.message ? result.error.message : `HTTP ${response.status}`;
+                throw new Error('فشل رفع الصورة إلى Cloudinary: ' + detail);
+            }
+            if (!result.secure_url || !/^https:\/\/res\.cloudinary\.com\//i.test(result.secure_url)) {
+                throw new Error('خدمة الصور لم تُرجع رابط صورة صالحاً. حاول مرة أخرى.');
+            }
+            return result.secure_url;
+        }
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const ADMIN_UID = "40QO9EDJ31UQGJUlKBXHtwNYpUG3";
+        function isAdminSession() {
+            const user = auth.currentUser;
+            return !!user && !user.isAnonymous && user.uid === ADMIN_UID;
+        }
+        function requireAdmin() {
+            if (!isAdminSession()) throw new Error('الجلسة الحالية غير مصرح لها بإدارة المتجر.');
+            return auth.currentUser;
+        }
+
+        let topupProducts = []; let accounts = []; let reviews = []; let orders = []; let complaints = []; let staffRoles = []; let editTopupId = null;
+        let selectedTopupImage = null;
+        let currentTopupImageUrl = '';
+        let previewObjectUrl = null;
+
+        const imageFileInput = document.getElementById('add-img-file');
+        const imagePreview = document.getElementById('add-img-preview');
+        const imagePlaceholder = document.getElementById('add-img-placeholder');
+        const imageMeta = document.getElementById('image-meta');
+        const qualityInput = document.getElementById('image-quality');
+        document.getElementById('image-quality').addEventListener('input', () => {
+            document.getElementById('image-quality-value').textContent = qualityInput.value + '%';
+        });
+        imageFileInput.addEventListener('change', () => {
+            const file = imageFileInput.files && imageFileInput.files[0];
+            selectedTopupImage = file || null;
+            if (previewObjectUrl) URL.revokeObjectURL(previewObjectUrl);
+            if (!file) { clearImagePreview(); return; }
+            if (!file.type.startsWith('image/')) { alert('اختار ملف صورة صحيح.'); imageFileInput.value=''; selectedTopupImage=null; return; }
+            previewObjectUrl = URL.createObjectURL(file);
+            imagePreview.src = previewObjectUrl;
+            imagePreview.style.display = 'block'; imagePlaceholder.style.display = 'none';
+            imagePreview.onload = () => { imageMeta.textContent = `${imagePreview.naturalWidth} × ${imagePreview.naturalHeight} px · ${(file.size/1024/1024).toFixed(2)} MB`; };
+        });
+        document.getElementById('remove-image-btn').addEventListener('click', () => {
+            selectedTopupImage = null; currentTopupImageUrl = ''; imageFileInput.value = ''; clearImagePreview();
+        });
+        function clearImagePreview() {
+            imagePreview.removeAttribute('src'); imagePreview.style.display='none'; imagePlaceholder.style.display='block';
+            imageMeta.textContent = currentTopupImageUrl ? 'الصورة الحالية محفوظة؛ اختار صورة جديدة لاستبدالها' : 'اختار صورة من جهازك';
+            if (previewObjectUrl) { URL.revokeObjectURL(previewObjectUrl); previewObjectUrl=null; }
+        }
+        async function prepareImageForUpload(file) {
+            const bitmap = await createImageBitmap(file);
+            const ratioChoice = document.getElementById('image-ratio').value;
+            const fit = document.getElementById('image-fit').value;
+            let targetRatio = bitmap.width / bitmap.height;
+            if (ratioChoice !== 'original') {
+                const [w,h] = ratioChoice.split(':').map(Number); targetRatio = w/h;
+            }
+            const maxSide = 1600;
+            let outW = bitmap.width, outH = bitmap.height;
+            if (ratioChoice !== 'original') {
+                if (targetRatio >= 1) { outW = Math.min(maxSide, Math.max(800, bitmap.width)); outH = Math.round(outW/targetRatio); }
+                else { outH = Math.min(maxSide, Math.max(800, bitmap.height)); outW = Math.round(outH*targetRatio); }
+            } else if (Math.max(outW,outH)>maxSide) { const scale=maxSide/Math.max(outW,outH); outW=Math.round(outW*scale); outH=Math.round(outH*scale); }
+            const canvas=document.createElement('canvas'); canvas.width=outW; canvas.height=outH;
+            const ctx=canvas.getContext('2d'); ctx.fillStyle='#08080a'; ctx.fillRect(0,0,outW,outH);
+            if (fit === 'contain') {
+                const scale=Math.min(outW/bitmap.width,outH/bitmap.height); const dw=bitmap.width*scale, dh=bitmap.height*scale;
+                ctx.drawImage(bitmap,(outW-dw)/2,(outH-dh)/2,dw,dh);
+            } else {
+                const scale=Math.max(outW/bitmap.width,outH/bitmap.height); const sw=outW/scale, sh=outH/scale;
+                ctx.drawImage(bitmap,(bitmap.width-sw)/2,(bitmap.height-sh)/2,sw,sh,0,0,outW,outH);
+            }
+            bitmap.close();
+            const quality=Number(qualityInput.value)/100;
+            const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',quality));
+            if(!blob) throw new Error('تعذر تجهيز الصورة');
+            return new File([blob],`fr3on-${Date.now()}.jpg`,{type:'image/jpeg'});
+        }
+        async function uploadTopupImage(file) {
+            const optimized=await prepareImageForUpload(file);
+            return await uploadImageToCloudinary(optimized);
+        }
+
+        function escapeHTML(str) { 
+            if(str === null || str === undefined) return '';
+            return String(str).replace(/[&<>'"]/g, 
+                tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
+            );
+        }
+
+        function getTopupImageUrl(product) {
+            const candidates = [product?.img, product?.image, product?.imageUrl, product?.imageURL, product?.photo, product?.photoUrl, product?.url];
+            for (const value of candidates) {
+                try {
+                    const parsed = new URL(String(value || '').trim());
+                    if (parsed.protocol === 'https:') return parsed.href;
+                } catch (_) {}
+            }
+            return '';
+        }
+
+        window.login = async function() {
+            try {
+                await signInWithEmailAndPassword(auth, document.getElementById('admin-email').value.trim(), document.getElementById('admin-pass').value);
+            } catch (error) { alert('تعذر تسجيل الدخول. راجع البريد وكلمة المرور.'); }
+        }
+        window.logout = function() { signOut(auth).then(() => window.location.reload()); }
+
+        onAuthStateChanged(auth, (user) => {
+            if (user && !user.isAnonymous && user.uid === ADMIN_UID) {
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('admin-panel').style.display = 'block';
+                loadData().catch(error => {
+                    console.error('Admin data loading failed:', error);
+                    alert('تم التحقق من حساب الإدارة، لكن تعذر تحميل البيانات. رمز الخطأ: ' + (error?.code || error?.message || 'غير معروف'));
+                });
+            } else {
+                // الجلسة المجهولة للزائر ليست حساب إدارة، ولا ينبغي اعتبارها حساباً غير مصرح له.
+                if (user && !user.isAnonymous && user.uid !== ADMIN_UID) {
+                    alert("الحساب ده مش مصرح له بإدارة المتجر.");
+                    signOut(auth);
+                }
+
+                document.getElementById('login-screen').style.display = 'flex';
+                document.getElementById('admin-panel').style.display = 'none';
+            }
+        });
+
+        window.switchTab = function(secId, navItem) {
+            document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+            document.getElementById(secId).classList.add('active');
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            navItem.classList.add('active');
+        }
+
+        async function loadData() {
+            requireAdmin();
+            try { const waSnap = await getDoc(doc(db, 'store_settings', 'whatsapp')); const wa = waSnap.exists() ? waSnap.data() : {}; document.getElementById('wa-service-number').value = wa.serviceNumber || ''; document.getElementById('wa-reports-number').value = wa.reportsNumber || ''; const t=wa.templates||{}; const fields={paymentInquiry:'wa-template-payment',reportsInquiry:'wa-template-reports',topup:'wa-template-topup',mediatedBuy:'wa-template-mediated-buy',directBuy:'wa-template-direct-buy',mediatedSale:'wa-template-mediated-sale',directSale:'wa-template-direct-sale',staffAccepted:'wa-template-staff-accepted',staffBuyerFound:'wa-template-staff-buyer-found'}; const defaults={paymentInquiry:'مرحبًا، أريد الاستفسار عن الدفع في Fr3on Store.',reportsInquiry:'مرحبًا، أريد التواصل مع فريق البلاغات في Fr3on Store.',topup:'مهتم بشحن {item} بـ {price} جنيه.',mediatedBuy:'مهتم بشراء الحساب {item} بسعر {price} جنيه عن طريق الوسيط.',directBuy:'مهتم بشراء الحساب {item} بسعر {price} جنيه وأرغب في التواصل مع البائع.',mediatedSale:'مرحبًا، أرسلت حسابًا للبيع بنظام الوسيط في Fr3on Store. اللعبة: {game}، الوصف: {desc}، السعر: {price} جنيه.',directSale:'مرحبًا، أرسلت حسابًا للبيع المباشر في Fr3on Store. اللعبة: {game}، الوصف: {desc}، السعر: {price} جنيه.',staffAccepted:'مرحبًا بحضرتك، استلمنا طلب بيع حسابك بنجاح، وهنبدأ نعرض الحساب على المشترين. أول ما نلاقي مشتري مناسب هنتواصل مع حضرتك. نرجو الانتظار، وشكرًا لثقتك في Fr3on Store.',staffBuyerFound:'مرحبًا بحضرتك، معاك فريق خدمة عملاء Fr3on Store. بنبلغ حضرتك إن فيه مشتري مهتم بحسابك، وهنبدأ مع حضرتك خطوات إتمام عملية البيع والتنسيق للتسليم. برجاء متابعة رسائلنا علشان نكمل الإجراءات.'}; Object.entries(fields).forEach(([k,id])=>{const el=document.getElementById(id);if(el)el.value=t[k]||defaults[k]||'';}); } catch (e) { console.warn('WhatsApp settings unavailable', e); }
+            const tSnap = await getDocs(collection(db, "topups")); topupProducts = tSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+            const rSnap = await getDocs(collection(db, "reviews")); reviews = rSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+            const oSnap = await getDocs(collection(db, "orders")); orders = oSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+            const cSnap = await getDocs(collection(db, "complaints")); complaints = cSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+            
+            const aSnap = await getDocs(collection(db, "accounts")); 
+            let tempAccounts = aSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+            
+            const pSnap = await getDocs(collection(db, "private_phones"));
+            let privatePhones = {};
+            pSnap.docs.forEach(d => { privatePhones[d.id] = d.data().phone; });
+            try {
+                const staffSnap = await getDocs(collection(db, "staff_roles"));
+                staffRoles = staffSnap.docs.map(d => ({id:d.id, ...d.data()}));
+            } catch (staffError) {
+                // Before the new rules are deployed this collection may be unavailable; legacy owner tools still load for migration.
+                staffRoles = [];
+                console.warn('Staff roles are unavailable until the new Firestore rules are deployed.', staffError);
+            }
+
+            accounts = tempAccounts.map(acc => {
+                if (privatePhones[acc.id]) acc.phone = privatePhones[acc.id];
+                return acc;
+            });
+
+            renderLists();
+            renderStaffRoles();
+        }
+
+        window.saveWhatsAppSettings = async function() {
+            try {
+                requireAdmin();
+                const serviceNumber = document.getElementById('wa-service-number').value.replace(/\D/g, '');
+                let reportsNumber = document.getElementById('wa-reports-number').value.replace(/\D/g, '');
+                if (!/^[0-9]{10,15}$/.test(serviceNumber)) throw new Error('اكتب رقم خدمة العملاء بصيغة دولية صحيحة.');
+                if (!reportsNumber) reportsNumber = serviceNumber;
+                if (!/^[0-9]{10,15}$/.test(reportsNumber)) throw new Error('اكتب رقم البلاغات بصيغة دولية صحيحة.');
+                const templates={paymentInquiry:document.getElementById('wa-template-payment').value.trim(),reportsInquiry:document.getElementById('wa-template-reports').value.trim(),topup:document.getElementById('wa-template-topup').value.trim(),mediatedBuy:document.getElementById('wa-template-mediated-buy').value.trim(),directBuy:document.getElementById('wa-template-direct-buy').value.trim(),mediatedSale:document.getElementById('wa-template-mediated-sale').value.trim(),directSale:document.getElementById('wa-template-direct-sale').value.trim(),staffAccepted:document.getElementById('wa-template-staff-accepted').value.trim(),staffBuyerFound:document.getElementById('wa-template-staff-buyer-found').value.trim()};
+                await setDoc(doc(db, 'store_settings', 'whatsapp'), { serviceNumber, reportsNumber, templates, updatedAt: Date.now(), updatedBy: auth.currentUser.uid }, { merge: true });
+                document.getElementById('wa-settings-status').textContent = 'تم حفظ الأرقام بنجاح.';
+            } catch (error) { document.getElementById('wa-settings-status').textContent = 'تعذر الحفظ: ' + (error.message || 'خطأ'); }
+        };
+
+        window.migratePrivatePhones = async function() {
+            try {
+                requireAdmin();
+                if (!confirm('سيتم نقل أرقام واتساب القديمة إلى private_phones وإخفاؤها من مستندات الحسابات العامة. هل تريد المتابعة؟')) return;
+                let moved = 0, skipped = 0;
+                for (const acc of accounts) {
+                    const raw = String(acc.phone || '').replace(/\D/g, '');
+                    if (!raw || raw === 'hidden') { skipped++; continue; }
+                    if (!/^[0-9]{10,15}$/.test(raw) || !acc.submitterUid) { skipped++; continue; }
+                    await setDoc(doc(db,'private_phones',acc.id), {phone:raw,ownerUid:acc.submitterUid,createdAt:Number(acc.createdAt)||Date.now()});
+                    await updateDoc(doc(db,'accounts',acc.id), {phone:'hidden'});
+                    moved++;
+                }
+                await loadData();
+                alert(`تم تأمين ${moved} رقم. تم تخطي ${skipped} سجل يحتاج مراجعة يدوية.`);
+            } catch (error) { alert('تعذرت عملية نقل الأرقام: '+(error?.message||'خطأ')); }
+        };
+
+        window.saveStaffRole = async function(e) {
+            e.preventDefault();
+            try {
+                requireAdmin();
+                const uid = document.getElementById('staff-uid').value.trim();
+                const role = document.getElementById('staff-role').value;
+                if (!/^[A-Za-z0-9_-]{20,128}$/.test(uid) || uid === ADMIN_UID) throw new Error('اكتب UID صحيح لحساب موظف موجود في Firebase Authentication.');
+                if (!['customer_service','reports','audit'].includes(role)) throw new Error('الدور غير صحيح.');
+                await setDoc(doc(db, 'staff_roles', uid), { role, active: true, updatedAt: Date.now(), updatedBy: auth.currentUser.uid });
+                document.getElementById('staff-uid').value = '';
+                await loadData();
+                alert('تم تفعيل دور الموظف.');
+            } catch (error) { alert('تعذر حفظ الدور: ' + (error?.message || 'خطأ')); }
+        };
+        window.toggleStaffActive = async function(uid, active) {
+            try { requireAdmin(); const current = staffRoles.find(x=>x.id===uid); if(!current)return;
+                await setDoc(doc(db,'staff_roles',uid), {role:current.role,active,updatedAt:Date.now(),updatedBy:auth.currentUser.uid});
+                await loadData();
+            } catch(error) { alert('تعذر تحديث الموظف: '+(error?.message||'خطأ')); }
+        };
+        window.changeStaffRole = async function(uid, role) {
+            try { requireAdmin(); const current = staffRoles.find(x=>x.id===uid); if(!current || !['customer_service','reports','audit'].includes(role))return;
+                await setDoc(doc(db,'staff_roles',uid), {role,active:current.active===true,updatedAt:Date.now(),updatedBy:auth.currentUser.uid});
+                await loadData();
+            } catch(error) { alert('تعذر تغيير الدور: '+(error?.message||'خطأ')); }
+        };
+        function renderStaffRoles() {
+            const root=document.getElementById('admin-staff-list'); if(!root)return; root.replaceChildren();
+            if(!staffRoles.length){const p=document.createElement('p');p.textContent='لا يوجد موظفون مضافون.';root.append(p);return;}
+            staffRoles.forEach(st=>{
+                if(!/^[A-Za-z0-9_-]{1,128}$/.test(st.id))return;
+                const card=document.createElement('div');card.className='card';
+                const uid=document.createElement('div');uid.className='card-title';uid.textContent='UID: '+st.id;
+                const role=document.createElement('select');role.className='status-select';
+                [['customer_service','خدمة العملاء'],['reports','خدمة البلاغات'],['audit','المراجعة والجودة']].forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;role.append(o)});role.value=st.role;role.addEventListener('change',()=>changeStaffRole(st.id,role.value));
+                const state=document.createElement('div');state.className='muted';state.textContent=st.active?'مفعل':'موقوف';
+                const btn=document.createElement('button');btn.className='btn-delete';btn.textContent=st.active?'إيقاف الموظف':'تفعيل الموظف';btn.addEventListener('click',()=>toggleStaffActive(st.id,!st.active));
+                card.append(uid,role,state,btn);root.append(card);
+            });
+        }
+
+        window.saveTopup = async function(e) {
+            e.preventDefault();
+            const saveButton = document.getElementById('save-btn');
+            const editingId = editTopupId;
+            try {
+                requireAdmin();
+                const game = document.getElementById('add-game').value;
+                const name = document.getElementById('add-name').value.trim();
+                const priceValue = document.getElementById('add-price').value;
+                const price = Number(priceValue);
+                if (!name) throw new Error('اكتب اسم الباقة أولاً.');
+                if (!Number.isFinite(price) || price <= 0) throw new Error('اكتب سعراً صحيحاً للباقة.');
+
+                let img = currentTopupImageUrl;
+                const isTest = document.getElementById('add-test').checked;
+                const visible = document.getElementById('add-visible').checked && !isTest;
+                saveButton.disabled = true;
+                saveButton.textContent = selectedTopupImage ? 'جاري رفع الصورة وحفظ الباقة...' : 'جاري حفظ الباقة...';
+
+                if (selectedTopupImage) {
+                    img = await uploadTopupImage(selectedTopupImage);
+                    if (!/^https:\/\/res\.cloudinary\.com\//i.test(img)) throw new Error('رابط الصورة المرفوعة غير صالح.');
+                }
+                const payload = { game, name, price, img, isTest, visible };
+                if (editingId) {
+                    await updateDoc(doc(db, 'topups', editingId), payload);
+                    alert('تم تحديث الباقة والصورة بنجاح.');
+                } else {
+                    await addDoc(collection(db, 'topups'), { ...payload, createdAt: Date.now() });
+                    alert('تمت إضافة الباقة والصورة بنجاح.');
+                }
+                cancelEditTopup();
+                await loadData();
+            } catch (error) {
+                console.error('Top-up save failed:', error);
+                alert('لم يتم حفظ الباقة. ' + (error?.message || 'حصل خطأ غير معروف.'));
+            } finally {
+                saveButton.disabled = false;
+                saveButton.textContent = editTopupId ? 'حفظ التعديلات' : 'حفظ';
+            }
+        }
+
+        window.editTopup = function(id) {
+            const p = topupProducts.find(x => x.id === id);
+            if(p) {
+                editTopupId = id;
+                document.getElementById('add-game').value = p.game;
+                document.getElementById('add-name').value = p.name;
+                document.getElementById('add-price').value = p.price;
+                currentTopupImageUrl = getTopupImageUrl(p); selectedTopupImage = null; imageFileInput.value = '';
+                if (currentTopupImageUrl) { imagePreview.src=currentTopupImageUrl; imagePreview.style.display='block'; imagePlaceholder.style.display='none'; imageMeta.textContent='الصورة الحالية محفوظة؛ اختار صورة جديدة لاستبدالها'; }
+                else clearImagePreview();
+                document.getElementById('add-test').checked = p.isTest === true || /تجريبي/i.test(String(p.name || ''));
+                document.getElementById('add-visible').checked = p.visible !== false;
+                document.getElementById('topup-form-title').innerText = "تعديل الباقة";
+                document.getElementById('save-btn').innerText = "حفظ التعديلات";
+                document.getElementById('cancel-btn').style.display = 'block';
+                window.scrollTo(0, 0);
+            }
+        }
+
+        window.cancelEditTopup = function() {
+            editTopupId = null;
+            document.getElementById('topup-form-title').innerText = "إضافة باقة";
+            document.getElementById('save-btn').innerText = "حفظ";
+            document.getElementById('cancel-btn').style.display = 'none';
+            document.querySelector('#sec-topups form').reset();
+            selectedTopupImage = null; currentTopupImageUrl = ''; imageFileInput.value = ''; clearImagePreview();
+            document.getElementById('image-quality-value').textContent = qualityInput.value + '%';
+        }
+
+        window.saveOrder = async function(e) {
+            e.preventDefault();
+            try { requireAdmin(); } catch (error) { return alert(error.message); }
+            const name = document.getElementById('order-name').value.trim().slice(0,80);
+            const item = document.getElementById('order-item').value.trim().slice(0,120);
+            const price = Number(document.getElementById('order-price').value);
+            if (!name || !item || !Number.isFinite(price) || price < 0 || price > 100000000) return alert('راجع بيانات الطلب والسعر.');
+            await addDoc(collection(db, "orders"), { customerUid: auth.currentUser.uid, type: 'topup', item, details: { customerName: name, manual: true }, price, status: "قيد المراجعة", createdAt: Date.now() });
+            alert("تم تسجيل الطلب!"); e.target.reset(); loadData();
+        }
+
+        window.updateStatus = async function(col, id, newStatus) {
+            try { requireAdmin(); } catch (error) { return alert(error.message); }
+            await updateDoc(doc(db, col, id), { status: newStatus });
+            loadData();
+        }
+
+        window.approveReview = async function(id) {
+            try { requireAdmin(); } catch (error) { return alert(error.message); }
+            await updateDoc(doc(db, "reviews", id), { status: 'approved' });
+            loadData();
+        }
+
+        function renderLists() {
+            const tList = document.getElementById('admin-topup-list'); tList.innerHTML = '';
+            if(topupProducts.length === 0) tList.innerHTML = '<p style="color:#555; grid-column: span 2; text-align:center;">لا يوجد باقات.</p>';
+            topupProducts.slice().sort((a,b) => Number(a.price || 0) - Number(b.price || 0)).forEach(p => {
+                if (!/^[A-Za-z0-9_-]{1,128}$/.test(p.id || '')) return;
+                tList.innerHTML += `
+                <div class="card">
+                    <div class="card-img" style="background-image: url('${getTopupImageUrl(p)}');"></div>
+                    <div class="card-info">
+                        <div class="card-title">${escapeHTML(p.name)}</div>
+                        <div style="font-size:11px;color:${p.isTest ? '#ffc107' : (p.visible === false ? '#ff6b6b' : '#00ff88')};margin:4px 0">${(p.isTest || /تجريبي/i.test(String(p.name || ''))) ? 'باقة تجريبية - مخفية' : (p.visible === false ? 'مخفية عن الزوار' : 'ظاهرة للزوار')}</div>
+                        <div class="card-price">${escapeHTML(p.price)} ج.م</div>
+                        <div class="card-actions">
+                            <button class="btn-edit" onclick="editTopup('${p.id}')"><i class="fa-solid fa-pen"></i></button>
+                            <button class="btn-approve" onclick="toggleTopupVisibility('${p.id}')">${p.visible === false ? 'إظهار' : 'إخفاء'}</button>
+                            <button class="btn-delete" onclick="deleteItem('topups', '${p.id}')"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>`;
+            });
+
+            const aList = document.getElementById('admin-accounts-list'); aList.innerHTML = '';
+            if(accounts.length === 0) aList.innerHTML = '<p style="color:#555; grid-column: span 2; text-align:center;">لا يوجد حسابات.</p>';
+            accounts.slice().sort((a,b) => Number(b.createdAt || 0) - Number(a.createdAt || 0)).forEach(a => {
+                if (!/^[A-Za-z0-9_-]{1,128}$/.test(a.id || '')) return;
+                let isMediated = a.sellType === 'mediated';
+                let phoneHTML = isMediated ? `<div class="phone-text"><i class="fa-brands fa-whatsapp"></i> ${escapeHTML(a.phone)}</div>` : '';
+                let badge = isMediated ? '<div class="badge badge-mediated">🛡️</div>' : '<div class="badge badge-direct">👤</div>';
+                
+                // 👇 تم إضافة "مقبول" هنا عشان الحساب يظهر في الموقع
+                let statusOptions = ['قيد المراجعة', 'مقبول', 'جاري التنفيذ', 'مكتمل'].map(s => `<option value="${s}" ${a.status === s ? 'selected' : ''}>${s}</option>`).join('');
+                let statusSelect = `<select class="status-select" onchange="updateStatus('accounts', '${a.id}', this.value)">${statusOptions}</select>`;
+
+                aList.innerHTML += `
+                <div class="card">
+                    ${badge}
+                    <div class="card-img" style="background-image: url('${getTopupImageUrl({img:a.img})}');"></div>
+                    <div class="card-info">
+                        <div class="card-title">${escapeHTML(a.desc)}</div>
+                        <div class="card-price">${escapeHTML(a.price)} ج.م</div>
+                        ${phoneHTML}
+                        ${statusSelect}
+                        <div class="card-actions">
+                            <button class="btn-delete" onclick="deleteItem('accounts', '${a.id}')"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>`;
+            });
+
+            const oList = document.getElementById('admin-orders-list'); oList.innerHTML = '';
+            if(orders.length === 0) oList.innerHTML = '<p style="color:#555; grid-column: span 2; text-align:center;">لا يوجد طلبات.</p>';
+            orders.forEach(o => {
+                if (!/^[A-Za-z0-9_-]{1,128}$/.test(o.id || '')) return;
+                let statusOptions = ['قيد المراجعة', 'جاري التنفيذ', 'مكتمل'].map(s => `<option value="${s}" ${o.status === s ? 'selected' : ''}>${s}</option>`).join('');
+                let statusSelect = `<select class="status-select" onchange="updateStatus('orders', '${o.id}', this.value)">${statusOptions}</select>`;
+
+                oList.innerHTML += `
+                <div class="card" style="border-color: var(--success);">
+                    <div class="card-info">
+                        <div class="card-title">${escapeHTML(o.name)}</div>
+                        <div style="font-size:12px; color:#ccc; margin-bottom:5px;">${escapeHTML(o.item)}</div>
+                        <div class="card-price">${escapeHTML(o.price)} ج.م</div>
+                        ${statusSelect}
+                        <div class="card-actions">
+                            <button class="btn-delete" onclick="deleteItem('orders', '${o.id}')"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>`;
+            });
+
+            const rList = document.getElementById('admin-reviews-list'); rList.innerHTML = '';
+            if(reviews.length === 0) rList.innerHTML = '<p style="color:#555; grid-column: span 2; text-align:center;">لا يوجد تقييمات.</p>';
+            reviews.forEach(r => {
+                if (!/^[A-Za-z0-9_-]{1,128}$/.test(r.id || '')) return;
+                let isPending = r.status === 'pending';
+                let statusBadge = isPending ? '<div class="review-status-badge status-pending">قيد المراجعة</div>' : '<div class="review-status-badge status-approved">مقبول</div>';
+                let approveBtn = isPending ? `<button class="btn-approve" onclick="approveReview('${r.id}')"><i class="fa-solid fa-check"></i> موافقة</button>` : '';
+
+                rList.innerHTML += `
+                <div class="card">
+                    <div class="card-info">
+                        ${statusBadge}
+                        <div class="card-title">${escapeHTML(r.name || 'زائر')}</div>
+                        <div style="color:var(--warning); margin-bottom:5px;">${'⭐'.repeat(r.rating)}</div>
+                        <p style="font-size:12px; color:#ccc; margin-bottom:10px;">${escapeHTML(r.text)}</p>
+                        <div class="card-actions">
+                            ${approveBtn}
+                            <button class="btn-delete" onclick="deleteItem('reviews', '${r.id}')"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>`;
+            });
+
+            const cList = document.getElementById('admin-complaints-list');
+            if (cList) {
+                cList.replaceChildren();
+                if (!complaints.length) { const p=document.createElement('p'); p.textContent='لا توجد بلاغات حتى الآن.'; cList.append(p); }
+                complaints.slice().sort((a,b)=>Number(b.createdAt||0)-Number(a.createdAt||0)).forEach(c=>{
+                    const card=document.createElement('div'); card.className='card';
+                    const info=document.createElement('div'); info.className='card-info';
+                    const title=document.createElement('div'); title.className='card-title'; title.textContent=String(c.topic||'بلاغ').slice(0,80);
+                    const msg=document.createElement('p'); msg.style.cssText='font-size:12px;color:#ccc;margin:8px 0'; msg.textContent=String(c.message||'').slice(0,1500);
+                    const contact=document.createElement('small'); contact.textContent='التواصل: '+String(c.contact||'غير مرفق');
+                    const status=document.createElement('select'); status.className='status-select';
+                    ['قيد المراجعة','جاري التعامل','تم الحل','مرفوض'].forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;status.append(o)}); status.value=c.status||'قيد المراجعة'; status.addEventListener('change',()=>updateStatus('complaints',c.id,status.value));
+                    info.append(title,msg,contact,status); card.append(info); cList.append(card);
+                });
+            }
+        }
+
+        window.toggleTopupVisibility = async function(id) {
+            try { requireAdmin(); } catch (error) { return alert(error.message); }
+            const p = topupProducts.find(x => x.id === id);
+            if (!p) return;
+            await updateDoc(doc(db, "topups", id), { visible: p.visible === false });
+            await loadData();
+        }
+
+        window.deleteItem = async function(col, id) {
+            try { requireAdmin(); } catch (error) { return alert(error.message); }
+            if(!confirm('تأكيد الحذف؟')) return;
+            await deleteDoc(doc(db, col, id)); loadData();
+        }
+    </script>
+</body>
+    </html>
